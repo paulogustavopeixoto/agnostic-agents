@@ -16,7 +16,7 @@
     "directory": "labs"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "dependencies": {
     "@agnostic-agents/agent": "2.0.0-alpha.0",

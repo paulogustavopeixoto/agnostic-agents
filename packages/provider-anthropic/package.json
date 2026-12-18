@@ -15,7 +15,7 @@
     "directory": "packages/provider-anthropic"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "dependencies": {
     "@agnostic-agents/core": "2.0.0-alpha.0",

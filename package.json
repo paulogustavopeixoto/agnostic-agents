@@ -10,7 +10,7 @@
     "agnostic-agents"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
     "test:foundation": "npm run test:unit && npm run test:types && npm run example:scoped-multimodal",
