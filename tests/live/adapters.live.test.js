@@ -98,7 +98,7 @@ describeLive('Live adapter smoke tests', () => {
 
     await runProviderSmokeTest(async () => {
       const adapter = new AnthropicAdapter(process.env.ANTHROPIC_API_KEY, {
-        model: process.env.ANTHROPIC_TEST_MODEL || 'claude-3-5-sonnet-20240620',
+        model: process.env.ANTHROPIC_TEST_MODEL || 'claude-sonnet-5-5',
       });
 
       const response = await adapter.generateText({ user: 'Reply with hello' }, {
