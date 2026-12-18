@@ -6,7 +6,7 @@ const {
   TrustRegistry,
   DisagreementResolver,
   CoordinationLoop,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const run = new Run({

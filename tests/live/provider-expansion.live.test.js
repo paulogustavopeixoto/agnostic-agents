@@ -1,6 +1,6 @@
 require('dotenv').config();
 const { MistralAdapter, XAIAdapter, ElevenLabsProducer, ProducerRuntime, FalJobBackend,
-  HiggsfieldJobBackend, ProducerJobRunner, FileRunStore } = require('../..');
+  HiggsfieldJobBackend, ProducerJobRunner, FileRunStore } = require('agnostic-agents');
 const { verifyLiveCall } = require('../../scripts/certifyProviders');
 const suite = process.env.RUN_LIVE_EXTENDED_TESTS === '1' ? describe : describe.skip;
 jest.setTimeout(180000);

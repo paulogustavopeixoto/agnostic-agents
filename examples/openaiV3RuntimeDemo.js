@@ -19,7 +19,7 @@ const {
   EvalHarness,
   LearningLoop,
   RunInspector,
-} = require('../index');
+} = require('agnostic-agents');
 
 function printSection(title) {
   console.log(`\n=== ${title} ===`);

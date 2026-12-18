@@ -5,7 +5,7 @@ const {
   RAG,
   LocalVectorStore,
   EvalHarness,
-} = require('../index');
+} = require('agnostic-agents');
 
 class ToolEvalAdapter {
   async generateText(messages, { tools = [] } = {}) {

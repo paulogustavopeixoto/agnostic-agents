@@ -1,4 +1,4 @@
-const { RAG, OpenAIAdapter, PineconeManager } = require('../index');
+const { RAG, OpenAIAdapter, PineconeManager } = require('agnostic-agents');
 require('dotenv').config();
 
 (async () => {

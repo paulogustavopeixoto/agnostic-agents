@@ -3,7 +3,7 @@ const {
   GovernanceTimeline,
   OperatorDashboardSnapshot,
   OperatorControlLoop,
-} = require('../index');
+} = require('agnostic-agents');
 
 function main() {
   const ledger = new GovernanceRecordLedger();

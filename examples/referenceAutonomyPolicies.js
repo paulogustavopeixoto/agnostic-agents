@@ -3,7 +3,7 @@ const {
   InterventionPolicyRegistry,
   ApprovalDecisionCache,
   OperatorInterventionPlanner,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const autonomyPolicies = new AutonomyPolicyRegistry({

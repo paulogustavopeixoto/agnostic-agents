@@ -6,7 +6,7 @@ const {
   Run,
   EvalHarness,
   TraceSerializer,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const productionPack = new ProductionPolicyPack({

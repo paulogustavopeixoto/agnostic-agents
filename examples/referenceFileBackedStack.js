@@ -16,7 +16,7 @@ const {
   RunInspector,
   Tool,
   WebhookEventSink,
-} = require('../index');
+} = require('agnostic-agents');
 
 function createAdapter() {
   return {

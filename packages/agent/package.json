@@ -1,0 +1,29 @@
+{
+  "name": "@agnostic-agents/agent",
+  "version": "2.0.0-alpha.0",
+  "description": "Agent, memory, planner, orchestrator and workflow engine.",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "src"
+  ],
+  "license": "MIT",
+  "author": "Paulo Assis Peixoto",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paulogustavopeixoto/agnostic-agents.git",
+    "directory": "packages/agent"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@agnostic-agents/connectors": "2.0.0-alpha.0",
+    "@agnostic-agents/core": "2.0.0-alpha.0",
+    "@agnostic-agents/retrieval": "2.0.0-alpha.0",
+    "ajv": "^8.20.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

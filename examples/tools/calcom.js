@@ -5,12 +5,12 @@ const path = require('path');
 
 const { calcom } = require('@activepieces/piece-cal-com');
 
-const { ToolRegistry } = require('../../src/tools/adapters/ToolRegistry');
+const { ToolRegistry } = require('@agnostic-agents/connectors');
 const { PieceLoader } = require('../../src/tools/adapters/ApiLoader');
-const { Agent } = require('../../src/agent/Agent');
-const { OpenAIAdapter } = require('../../src/llm/openAi');
+const { Agent } = require('@agnostic-agents/agent');
+const { OpenAIAdapter } = require('@agnostic-agents/provider-openai');
 const { CalcomSpec } = require('../../src/tools/integrations/calcom/CalcomSpec');
-const { createConsoleAskUser } = require('../../src/utils/ConsoleAskUser');
+const { createConsoleAskUser } = require('@agnostic-agents/core');
 
 // 🔥 Load Cal.com API spec
 const calcomApiSpec = JSON.parse(

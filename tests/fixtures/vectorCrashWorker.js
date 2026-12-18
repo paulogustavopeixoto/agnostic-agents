@@ -1,4 +1,4 @@
-const { FileVectorStore } = require('../..');
+const { FileVectorStore } = require('agnostic-agents');
 const fs = require('fs/promises');
 const stage = process.argv[3] || 'after';
 if (stage === 'temporary') fs.rename = async () => {

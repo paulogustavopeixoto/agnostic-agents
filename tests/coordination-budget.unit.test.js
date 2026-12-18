@@ -2,7 +2,7 @@ const fs = require('fs/promises');
 const os = require('os');
 const path = require('path');
 const { Agent, Run, Tool, RunBudget, ApprovalSigner, InMemoryRunLock, FileRunLock,
-  InMemoryRunStore, RetryManager } = require('..');
+  InMemoryRunStore, RetryManager } = require('agnostic-agents');
 
 const retryManager = new RetryManager({ retries: 0 });
 

@@ -1,6 +1,6 @@
 const fs = require('fs/promises');
 const path = require('path');
-const { Agent, Tool, FileRunStore, FileRunLock, RetryManager } = require('../..');
+const { Agent, Tool, FileRunStore, FileRunLock, RetryManager } = require('agnostic-agents');
 
 async function main() {
   const [directory, phase] = process.argv.slice(2);

@@ -8,7 +8,7 @@ const {
   IncidentDebugger,
   TraceCorrelation,
   TraceSerializer,
-} = require('../index');
+} = require('agnostic-agents');
 
 function createAdapter(label) {
   return {

@@ -1,5 +1,5 @@
 // examples/deepseekExample.js
-const { Agent, Tool, DeepSeekAdapter, MCPTool } = require('../index');
+const { Agent, Tool, DeepSeekAdapter, MCPTool } = require('agnostic-agents');
 require('dotenv').config();
 
 // Mock Memory class (replace with `Memory` if implemented)

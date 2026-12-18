@@ -1,12 +1,12 @@
 require('dotenv').config();
 
-const { OpenAIAdapter } = require('../src/llm/openAi');
-const { ToolRegistry } = require('../src/tools/adapters/ToolRegistry');
-const { Planner } = require('../src/planner/Planner');
-const { PlanExecutor } = require('../src/planner/PlanExecutor');
-const { Memory } = require('../src/agent/Memory');
-const { LocalVectorStore } = require('../src/db/LocalVectorStore');
-const { createConsoleAskUser } = require('../src/utils/ConsoleAskUser');
+const { OpenAIAdapter } = require('@agnostic-agents/provider-openai');
+const { ToolRegistry } = require('@agnostic-agents/connectors');
+const { Planner } = require('@agnostic-agents/agent');
+const { PlanExecutor } = require('@agnostic-agents/agent');
+const { Memory } = require('@agnostic-agents/agent');
+const { LocalVectorStore } = require('@agnostic-agents/retrieval');
+const { createConsoleAskUser } = require('@agnostic-agents/core');
 
 // 👇 Modular integration loaders
 const { loadCalcomTools } = require('../src/tools/integrations/calcom');

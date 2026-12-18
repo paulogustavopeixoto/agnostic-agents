@@ -1,4 +1,4 @@
-const { Agent, Tool, OpenAIAdapter } = require('../index');
+const { Agent, Tool, OpenAIAdapter } = require('agnostic-agents');
 require('dotenv').config();
 
 async function main() {

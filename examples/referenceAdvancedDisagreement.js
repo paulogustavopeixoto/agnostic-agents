@@ -2,7 +2,7 @@ const {
   CritiqueProtocol,
   TrustRegistry,
   DisagreementResolver,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const trustRegistry = new TrustRegistry({

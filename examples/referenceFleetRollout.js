@@ -6,7 +6,7 @@ const {
   FleetImpactComparator,
   FleetRollbackAdvisor,
   RouteFleetDiagnostics,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const plan = new FleetRolloutPlan({

@@ -1,7 +1,7 @@
 const {
   CompensationPolicyPlanner,
   PolicyPack,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const planner = new CompensationPolicyPlanner({

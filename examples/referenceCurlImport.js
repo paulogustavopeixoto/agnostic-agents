@@ -1,4 +1,4 @@
-const { CurlLoader } = require('../index');
+const { CurlLoader } = require('agnostic-agents');
 
 async function main() {
   const curlCommand = "curl -X POST 'https://api.example.com/messages?channel=ops' -H 'Authorization: Bearer example-token' -H 'X-Trace-Id: trace-9' -d '{\"message\":\"hello\"}'";

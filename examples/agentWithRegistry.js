@@ -2,8 +2,8 @@ require('dotenv').config();
 const { slack } = require('@activepieces/piece-slack');
 const { PieceLoader } = require('../src/tools/PieceLoader');
 const { ToolRegistry } = require('../src/tools/ToolRegistry');
-const { Agent } = require('../src/agent/Agent');
-const { OpenAIAdapter } = require('../src/llm/openAi'); // Assuming you have this
+const { Agent } = require('@agnostic-agents/agent');
+const { OpenAIAdapter } = require('@agnostic-agents/provider-openai'); // Assuming you have this
 
 // 🔥 Initialize the registry
 const registry = new ToolRegistry();

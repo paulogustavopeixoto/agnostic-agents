@@ -3,11 +3,11 @@ const os = require('os');
 const path = require('path');
 const { Agent, Tool, MCPDiscoveryLoader, FallbackRouter, RetryManager, InMemoryRunStore,
   WorkflowRunner, Workflow, BackgroundJobScheduler, InMemoryJobStore, RealtimeSession,
-  RAG, LocalVectorStore, FileVectorStore } = require('..');
-const { AnthropicAdapter } = require('../src/llm/anthropic');
-const { GeminiAdapter } = require('../src/llm/gemini');
-const { OpenAIAdapter } = require('../src/llm/openAi');
-const { HFAdapter } = require('../src/llm/huggingFace');
+  RAG, LocalVectorStore, FileVectorStore } = require('agnostic-agents');
+const { AnthropicAdapter } = require('@agnostic-agents/provider-anthropic');
+const { GeminiAdapter } = require('@agnostic-agents/provider-gemini');
+const { OpenAIAdapter } = require('@agnostic-agents/provider-openai');
+const { HFAdapter } = require('@agnostic-agents/provider-huggingface');
 const immediate = () => new Promise(resolve => setImmediate(resolve));
 const noRetry = () => new RetryManager({ retries: 0 });
 
@@ -199,7 +199,7 @@ test('R04/R05 governed fallback cannot hide multiple provider attempts behind on
 });
 
 test('R10 file-backed job claims exclude separate store instances', async () => {
-  const { FileJobStore } = require('..');
+  const { FileJobStore } = require('agnostic-agents');
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'review-jobs-'));
   try {
     const a = new FileJobStore({ directory }), b = new FileJobStore({ directory });
@@ -213,7 +213,7 @@ test('R10 file-backed job claims exclude separate store instances', async () => 
 });
 
 test('R09 file-backed workflow ownership is shared across runner instances', async () => {
-  const { FileRunStore } = require('..');
+  const { FileRunStore } = require('agnostic-agents');
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'review-workflow-'));
   let release, entered;
   const barrier = new Promise(resolve => { release = resolve; });
@@ -251,7 +251,7 @@ test.each(['anthropic', 'gemini', 'deepseek'])('R08 %s preserves incomplete comp
       text: () => 'partial', functionCalls: () => undefined, candidates: [{ finishReason: 'MAX_TOKENS' }],
     } }) });
   } else {
-    const { DeepSeekAdapter } = require('../src/llm/deepSeek');
+    const { DeepSeekAdapter } = require('@agnostic-agents/provider-openai');
     adapter = new DeepSeekAdapter('synthetic');
     adapter.openai.chat.completions.create = jest.fn(async () => ({ choices: [{ message: { content: 'partial' }, finish_reason: 'length' }] }));
   }

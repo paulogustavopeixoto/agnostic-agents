@@ -1,0 +1,27 @@
+{
+  "name": "@agnostic-agents/provider-huggingface",
+  "version": "2.0.0-alpha.0",
+  "description": "Hugging Face provider adapter.",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "src"
+  ],
+  "license": "MIT",
+  "author": "Paulo Assis Peixoto",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paulogustavopeixoto/agnostic-agents.git",
+    "directory": "packages/provider-huggingface"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@agnostic-agents/core": "2.0.0-alpha.0",
+    "@huggingface/inference": "^3.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

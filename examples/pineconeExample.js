@@ -1,5 +1,5 @@
 // examples/pineconeExample.js
-const { PineconeManager } = require('../index');
+const { PineconeManager } = require('agnostic-agents');
 
 (async () => {
   // 1) Initialize the manager

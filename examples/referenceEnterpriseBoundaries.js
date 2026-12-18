@@ -1,7 +1,7 @@
 const {
   EnterpriseBoundaryProfile,
   TransactionalExecutionPlan,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const profile = new EnterpriseBoundaryProfile({

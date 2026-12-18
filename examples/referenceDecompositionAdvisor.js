@@ -1,4 +1,4 @@
-const { DecompositionAdvisor } = require('../index');
+const { DecompositionAdvisor } = require('agnostic-agents');
 
 function main() {
   const advisor = new DecompositionAdvisor();

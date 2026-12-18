@@ -3,7 +3,7 @@ const {
   VerificationStrategySelector,
   MultiPassVerificationEngine,
   CapabilityRouter,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const trustRegistry = new TrustRegistry({

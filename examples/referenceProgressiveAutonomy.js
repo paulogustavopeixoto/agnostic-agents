@@ -5,7 +5,7 @@ const {
   WorkflowSupervisionCheckpoint,
   AutonomyEnvelope,
   ProgressiveAutonomyController,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const checkpoint = new WorkflowSupervisionCheckpoint({

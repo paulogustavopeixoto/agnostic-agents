@@ -1,5 +1,5 @@
-const { MCPDiscoveryLoader } = require('../src/tools/adapters/MCPDiscoveryLoader');
-const { ToolRegistry } = require('../src/tools/adapters/ToolRegistry');
+const { MCPDiscoveryLoader } = require('@agnostic-agents/connectors');
+const { ToolRegistry } = require('@agnostic-agents/connectors');
 
 (async () => {
   const registry = new ToolRegistry();

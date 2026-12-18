@@ -1,7 +1,7 @@
 const {
   DeploymentPatternCertificationKit,
   CompatibilitySummary,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const kit = new DeploymentPatternCertificationKit();

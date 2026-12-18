@@ -12,7 +12,7 @@ const {
   AdaptiveGovernanceGate,
   ApprovalInbox,
   GovernanceHooks,
-} = require('../index');
+} = require('agnostic-agents');
 
 function buildRun({
   id,

@@ -1,4 +1,4 @@
-const { CapabilityRouter, HistoricalRoutingAdvisor } = require('..');
+const { CapabilityRouter, HistoricalRoutingAdvisor } = require('agnostic-agents');
 
 async function main() {
   const advisor = new HistoricalRoutingAdvisor({

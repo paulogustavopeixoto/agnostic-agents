@@ -2,7 +2,7 @@ const {
   PolicyPack,
   PolicyScopeResolver,
   PolicySimulator,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const runtimePack = new PolicyPack({

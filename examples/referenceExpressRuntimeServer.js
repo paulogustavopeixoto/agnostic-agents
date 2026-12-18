@@ -10,7 +10,7 @@ const {
   ApprovalInbox,
   GovernanceHooks,
   RunInspector,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function createServer() {
   const app = express();

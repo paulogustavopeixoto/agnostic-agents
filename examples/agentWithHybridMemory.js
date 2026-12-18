@@ -5,13 +5,13 @@ const { slack } = require('@activepieces/piece-slack');
 
 const { ToolRegistry } = require('../src/tools/ToolRegistry');
 const { PieceLoader } = require('../src/tools/PieceLoader');
-const { Agent } = require('../src/agent/Agent');
-const { OpenAIAdapter } = require('../src/llm/openAi');
-const { createConsoleAskUser } = require('../src/utils/ConsoleAskUser');
+const { Agent } = require('@agnostic-agents/agent');
+const { OpenAIAdapter } = require('@agnostic-agents/provider-openai');
+const { createConsoleAskUser } = require('@agnostic-agents/core');
 const { NotionSpec } = require('../src/tools/specs/NotionSpec');
 const { SlackSpec } = require('../src/tools/specs/SlackSpec');
-const { Memory } = require('../src/agent/Memory');
-const { LocalVectorStore } = require('../src/db/LocalVectorStore'); // If you have a simple local vector store
+const { Memory } = require('@agnostic-agents/agent');
+const { LocalVectorStore } = require('@agnostic-agents/retrieval'); // If you have a simple local vector store
 
 // ✅ Initialize Tool Registry
 const registry = new ToolRegistry();

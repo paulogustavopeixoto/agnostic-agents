@@ -20,7 +20,7 @@ const {
   GovernanceRecordLedger,
   AuditStitcher,
   GovernanceTimeline,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function seedRuns(store) {
   const root = new Run({ input: 'operator workflow root' });

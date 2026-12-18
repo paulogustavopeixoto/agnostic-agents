@@ -1,7 +1,7 @@
 const {
   PolicyPack,
   RecoveryPolicyGate,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const gate = new RecoveryPolicyGate({

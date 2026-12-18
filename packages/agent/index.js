@@ -1,0 +1,26 @@
+'use strict';
+// Public entry point: merges the exports of every module in this package.
+module.exports = Object.assign(
+  {},
+  require('./src/agent/Agent.js'),
+  require('./src/agent/Memory.js'),
+  require('./src/agent/MissingInfoResolver.js'),
+  require('./src/agent/memory/BaseLayerStore.js'),
+  require('./src/agent/memory/EpisodicMemory.js'),
+  require('./src/agent/memory/FileLayerStore.js'),
+  require('./src/agent/memory/InMemoryLayerStore.js'),
+  require('./src/agent/memory/ScopedLayerStore.js'),
+  require('./src/engine/AgentWorkflowStep.js'),
+  require('./src/engine/DelegationContract.js'),
+  require('./src/engine/DelegationRuntime.js'),
+  require('./src/engine/ExecutionGraph.js'),
+  require('./src/engine/Workflow.js'),
+  require('./src/engine/WorkflowRunner.js'),
+  require('./src/engine/WorkflowStep.js'),
+  require('./src/planner/PlanExecutor.js'),
+  require('./src/planner/PlanStep.js'),
+  require('./src/planner/Planner.js'),
+  require('./src/workflow/Orchestrator.js'),
+  require('./src/workflow/Plan.js'),
+  require('./src/workflow/Task.js'),
+);

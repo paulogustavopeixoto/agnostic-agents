@@ -5,7 +5,7 @@ const {
   PolicyPack,
   ToolPolicy,
   ExtensionManifest,
-} = require('../index');
+} = require('agnostic-agents');
 
 const registry = new InteropArtifactRegistry();
 

@@ -6,7 +6,7 @@ const {
   Tool,
   WebhookGovernanceAdapter,
   WebhookEventSink,
-} = require('../index');
+} = require('agnostic-agents');
 
 function createAdapter() {
   return {

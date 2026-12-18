@@ -4,7 +4,7 @@ const {
   FederatedDelegationLedger,
   GovernanceRecordLedger,
   TrustCertificationExchange,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const localLedger = new GovernanceRecordLedger({

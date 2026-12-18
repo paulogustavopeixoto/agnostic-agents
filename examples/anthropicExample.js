@@ -1,5 +1,5 @@
 // examples/anthropicExample.js
-const { Agent, Tool, AnthropicAdapter, MCPTool } = require('../index');
+const { Agent, Tool, AnthropicAdapter, MCPTool } = require('agnostic-agents');
 require('dotenv').config();
 
 // Mock Memory class (replace with `Memory` if implemented)

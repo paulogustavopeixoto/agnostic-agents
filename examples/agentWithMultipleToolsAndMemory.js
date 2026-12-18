@@ -2,13 +2,13 @@ require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
 
-const { Agent } = require('../src/agent/Agent');
-const { OpenAIAdapter } = require('../src/llm/openAi');
+const { Agent } = require('@agnostic-agents/agent');
+const { OpenAIAdapter } = require('@agnostic-agents/provider-openai');
 const { PieceLoader } = require('../src/tools/adapters/ApiLoader');
-const { createConsoleAskUser } = require('../src/utils/ConsoleAskUser');
-const { Memory } = require('../src/agent/Memory');
-const { LocalVectorStore } = require('../src/db/LocalVectorStore');
-const { ToolRegistry } = require('../src/tools/adapters/ToolRegistry');
+const { createConsoleAskUser } = require('@agnostic-agents/core');
+const { Memory } = require('@agnostic-agents/agent');
+const { LocalVectorStore } = require('@agnostic-agents/retrieval');
+const { ToolRegistry } = require('@agnostic-agents/connectors');
 
 // 🔗 Load pieces
 const { calcom } = require('@activepieces/piece-cal-com');

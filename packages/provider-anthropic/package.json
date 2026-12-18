@@ -1,0 +1,27 @@
+{
+  "name": "@agnostic-agents/provider-anthropic",
+  "version": "2.0.0-alpha.0",
+  "description": "Anthropic provider adapter.",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "src"
+  ],
+  "license": "MIT",
+  "author": "Paulo Assis Peixoto",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paulogustavopeixoto/agnostic-agents.git",
+    "directory": "packages/provider-anthropic"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@agnostic-agents/core": "2.0.0-alpha.0",
+    "@anthropic-ai/sdk": "^0.35.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

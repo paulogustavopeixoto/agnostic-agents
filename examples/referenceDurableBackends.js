@@ -8,7 +8,7 @@ const {
   BaseJobStore,
   BaseLayerStore,
   StorageBackendRegistry,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function writeJsonAtomic(filePath, payload) {
   const tempPath = `${filePath}.tmp`;

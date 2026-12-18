@@ -3,7 +3,7 @@ const {
   FederatedDelegationLedger,
   FederatedAuditStitcher,
   GovernanceRecordLedger,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const localLedger = new GovernanceRecordLedger({

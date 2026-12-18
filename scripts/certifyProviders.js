@@ -1,5 +1,5 @@
 const { spawnSync } = require('child_process');
-const { ProviderCatalog } = require('../src/llm/ProviderCatalog');
+const { ProviderCatalog } = require('@agnostic-agents/core');
 
 const targets = ProviderCatalog.list();
 

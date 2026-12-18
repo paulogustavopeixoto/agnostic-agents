@@ -2,8 +2,8 @@ require('dotenv').config();
 const { gmail } = require('@activepieces/piece-gmail');
 const { PieceLoader } = require('../../src/tools/PieceLoader');
 const { ToolRegistry } = require('../../src/tools/ToolRegistry');
-const { Agent } = require('../../src/agent/Agent');
-const { OpenAIAdapter } = require('../../src/llm/openAi');
+const { Agent } = require('@agnostic-agents/agent');
+const { OpenAIAdapter } = require('@agnostic-agents/provider-openai');
 
 const registry = new ToolRegistry();
 

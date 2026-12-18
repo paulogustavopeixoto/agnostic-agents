@@ -1,6 +1,6 @@
 const {
   EnterpriseAutonomyBenchmarkSuite,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const suite = new EnterpriseAutonomyBenchmarkSuite();

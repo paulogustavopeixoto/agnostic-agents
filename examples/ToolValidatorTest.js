@@ -1,8 +1,8 @@
-const { MissingInfoResolver } = require('../src/agent/MissingInfoResolver');
+const { MissingInfoResolver } = require('@agnostic-agents/agent');
 const { ToolRegistry } = require('../src/tools/ToolRegistry');
 const { PieceLoader } = require('../src/tools/PieceLoader');
 const { slack } = require('@activepieces/piece-slack');
-const { createConsoleAskUser } = require('../src/utils/ConsoleAskUser');
+const { createConsoleAskUser } = require('@agnostic-agents/core');
 
 require('dotenv').config();
 

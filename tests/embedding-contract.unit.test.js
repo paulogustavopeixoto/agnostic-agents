@@ -1,7 +1,7 @@
-const { RAG, Memory, LocalVectorStore } = require('..');
-const { HFAdapter } = require('../src/llm/huggingFace');
-const { VectorStoreRetriever } = require('../src/rag/retrievers/VectorStoreRetriever');
-const { RetryManager } = require('../src/utils/RetryManager');
+const { RAG, Memory, LocalVectorStore } = require('agnostic-agents');
+const { HFAdapter } = require('@agnostic-agents/provider-huggingface');
+const { VectorStoreRetriever } = require('@agnostic-agents/retrieval');
+const { RetryManager } = require('@agnostic-agents/core');
 const noRetry = () => new RetryManager({ retries: 0 });
 
 test('Hugging Face embeddings work end-to-end with RAG and semantic memory', async () => {
