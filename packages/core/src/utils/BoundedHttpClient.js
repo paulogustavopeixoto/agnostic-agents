@@ -4,9 +4,10 @@ const { ToolExecutionError } = require('../errors');
 
 /** Fixed-origin transport. Does not follow service-supplied URLs or retry requests. */
 class BoundedHttpClient {
-  constructor({ origin, headers = {}, fetchImpl = globalThis.fetch, timeoutMs = 30000, maxBytes = 1048576 } = {}) {
+  constructor({ origin, headers = {}, fetchImpl = globalThis.fetch, timeoutMs = 30000, maxBytes = 1048576, allowInsecureHttp = false } = {}) {
     const url = new URL(origin);
-    if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash ||
+    // https is required unless the caller explicitly opts in to plain http (local model servers).
+    if (!(url.protocol === 'https:' || (allowInsecureHttp === true && url.protocol === 'http:')) || url.username || url.password || url.pathname !== '/' || url.search || url.hash ||
         typeof fetchImpl !== 'function' || !Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > 104857600 ||
         !Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2147483647) throw new TypeError('Invalid HTTP transport.');
     Object.assign(this, { origin: url.origin, headers: { ...headers }, fetchImpl, timeoutMs, maxBytes });
