@@ -2,7 +2,7 @@
  * Transport-backed event sink for forwarding runtime events to an external
  * status or observability service.
  */
-const { RuntimeEventRedactor } = require('./RuntimeEventRedactor');
+const { RuntimeEventRedactor } = require('../core/RuntimeEventRedactor');
 
 class WebhookEventSink {
   /**

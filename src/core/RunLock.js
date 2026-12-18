@@ -1,7 +1,7 @@
 const fs = require('fs/promises');
 const path = require('path');
 const { createHash } = require('crypto');
-const { ToolPolicyError } = require('../errors');
+const { ToolPolicyError } = require('./errors');
 
 class InMemoryRunLock {
   constructor() { this.active = new Set(); }

@@ -1,7 +1,7 @@
-const { Run } = require('./Run');
-const { InMemoryRunStore } = require('./stores/InMemoryRunStore');
-const { invokeWithDeadline } = require('./InvocationControl');
-const { ToolPolicyError } = require('../errors');
+const { Run } = require('../core/Run');
+const { InMemoryRunStore } = require('../core/stores/InMemoryRunStore');
+const { invokeWithDeadline } = require('../core/InvocationControl');
+const { ToolPolicyError } = require('../core/errors');
 
 /** Provider-neutral live session. Raw media frames are never written to the run store. */
 class RealtimeSession {

@@ -1,4 +1,4 @@
-const { EvalHarness } = require('./EvalHarness');
+const { EvalHarness } = require('../core/EvalHarness');
 const { AutonomyEnvelope } = require('./AutonomyEnvelope');
 const { ApprovalDecisionCache } = require('./ApprovalDecisionCache');
 

@@ -2,17 +2,17 @@
 const { Agent } = require('./src/agent/Agent');
 const { normalizeContent, FunctionProducer, ProducerRuntime } = require('./src/runtime/ProducerRuntime');
 const { ProducerTool } = require('./src/runtime/ProducerTool');
-const { ContextWindow } = require('./src/runtime/ContextWindow');
+const { ContextWindow } = require('./src/core/ContextWindow');
 const { ScopedRetriever } = require('./src/rag/retrievers/ScopedRetriever');
 const { ScopedLayerStore } = require('./src/agent/memory/ScopedLayerStore');
 const { ArtifactResolver } = require('./src/runtime/ArtifactResolver');
 const { ProducerJobRunner } = require('./src/runtime/ProducerJobRunner');
-const { ScopedRunStore } = require('./src/runtime/stores/ScopedRunStore');
+const { ScopedRunStore } = require('./src/core/stores/ScopedRunStore');
 const { GuardedProvider } = require('./src/llm/GuardedProvider');
-const { RunBudget } = require('./src/runtime/RunBudget');
-const { ApprovalSigner } = require('./src/runtime/ApprovalSigner');
-const { InMemoryRunLock, FileRunLock } = require('./src/runtime/RunLock');
-const { SchemaSafety } = require('./src/runtime/SchemaSafety');
+const { RunBudget } = require('./src/core/RunBudget');
+const { ApprovalSigner } = require('./src/core/ApprovalSigner');
+const { InMemoryRunLock, FileRunLock } = require('./src/core/RunLock');
+const { SchemaSafety } = require('./src/core/SchemaSafety');
 const { EpisodicMemory } = require('./src/agent/memory/EpisodicMemory');
 const { ScopedVectorStore } = require('./src/db/ScopedVectorStore');
 const { PineconeVectorStore } = require('./src/db/PineconeVectorStore');
@@ -24,7 +24,7 @@ const { ElevenLabsProducer } = require('./src/runtime/providers/ElevenLabsProduc
 const { FalJobBackend, HiggsfieldJobBackend } = require('./src/runtime/providers/MediaJobBackends');
 const { RealtimeSession } = require('./src/runtime/RealtimeSession');
 const { ContentEnvelope } = require('./src/runtime/ContentEnvelope');
-const { Tool } = require('./src/tools/adapters/Tool');
+const { Tool } = require('./src/core/tools/Tool');
 const { MCPDiscoveryLoader } = require('./src/tools/adapters/MCPDiscoveryLoader');
 const { Memory } = require('./src/agent/Memory'); 
 const { BaseLayerStore } = require('./src/agent/memory/BaseLayerStore');
@@ -260,7 +260,7 @@ const {
   RunNotFoundError,
   RunPausedError,
   RunCancelledError,
-} = require('./src/errors');
+} = require('./src/core/errors');
 
 module.exports = {
   normalizeContent,

@@ -1,6 +1,6 @@
 const fs = require('fs/promises');
 const path = require('path');
-const { RuntimeEventRedactor } = require('./RuntimeEventRedactor');
+const { RuntimeEventRedactor } = require('../core/RuntimeEventRedactor');
 
 /**
  * JSONL audit sink for side-effecting runtime activity.

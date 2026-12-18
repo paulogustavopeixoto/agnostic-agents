@@ -1,4 +1,4 @@
-const { Tool } = require('../tools/adapters/Tool');
+const { Tool } = require('../core/tools/Tool');
 const { ProducerRuntime } = require('./ProducerRuntime');
 
 /** Connects a producer to the existing Agent policy, approval, and tool trace path. */

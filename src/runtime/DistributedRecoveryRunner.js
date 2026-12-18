@@ -1,5 +1,5 @@
-const { BaseRunStore } = require('./stores/BaseRunStore');
-const { Run } = require('./Run');
+const { BaseRunStore } = require('../core/stores/BaseRunStore');
+const { Run } = require('../core/Run');
 const { DistributedRecoveryPlanner } = require('./DistributedRecoveryPlanner');
 
 /**

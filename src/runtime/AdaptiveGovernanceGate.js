@@ -1,6 +1,6 @@
 const { AdaptiveDecisionLedger } = require('./AdaptiveDecisionLedger');
-const { ApprovalInbox } = require('./ApprovalInbox');
-const { GovernanceHooks } = require('./GovernanceHooks');
+const { ApprovalInbox } = require('../core/ApprovalInbox');
+const { GovernanceHooks } = require('../core/GovernanceHooks');
 
 /**
  * Ensures adaptive suggestions and decisions follow the same review path as

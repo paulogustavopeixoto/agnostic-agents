@@ -1,4 +1,4 @@
-const { ToolPolicyError } = require('../errors');
+const { ToolPolicyError } = require('./errors');
 
 class SchemaSafety {
   constructor({ maxDepth = 32, maxNodes = 10000, maxBytes = 1024 * 1024,

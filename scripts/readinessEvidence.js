@@ -1,6 +1,6 @@
 const Ajv = require('ajv');
 const { createPublicKey, verify } = require('crypto');
-const { SchemaSafety } = require('../src/runtime/SchemaSafety');
+const { SchemaSafety } = require('../src/core/SchemaSafety');
 const schema = require('../docs/readiness-evidence.schema.json');
 const validateSchema = new Ajv({ strict: true, allErrors: true }).compile(schema);
 const safety = new SchemaSafety({ maxNodes: 50000 });

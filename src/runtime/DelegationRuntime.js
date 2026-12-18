@@ -1,6 +1,6 @@
-const { EventBus } = require('./EventBus');
+const { EventBus } = require('../core/EventBus');
 const { DelegationContract } = require('./workflow/DelegationContract');
-const { ToolPolicyError } = require('../errors');
+const { ToolPolicyError } = require('../core/errors');
 
 class DelegationRuntime {
   constructor({ eventBus = null, onEvent = null, authorize = null, maxDelegations = 8, maxDepth = 4, runStore = null } = {}) {

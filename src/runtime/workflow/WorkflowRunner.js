@@ -1,18 +1,18 @@
 const { randomUUID } = require('crypto');
-const { Run } = require('../Run');
-const { EventBus } = require('../EventBus');
-const { ConsoleDebugSink } = require('../ConsoleDebugSink');
-const { RunInspector } = require('../RunInspector');
+const { Run } = require('../../core/Run');
+const { EventBus } = require('../../core/EventBus');
+const { ConsoleDebugSink } = require('../../core/ConsoleDebugSink');
+const { RunInspector } = require('../../core/RunInspector');
 const { RetryManager } = require('../../utils/RetryManager');
-const { BaseRunStore } = require('../stores/BaseRunStore');
-const { InMemoryRunStore } = require('../stores/InMemoryRunStore');
-const { DistributedRunEnvelope } = require('../DistributedRunEnvelope');
-const { ExecutionIdentity } = require('../ExecutionIdentity');
+const { BaseRunStore } = require('../../core/stores/BaseRunStore');
+const { InMemoryRunStore } = require('../../core/stores/InMemoryRunStore');
+const { DistributedRunEnvelope } = require('../../core/DistributedRunEnvelope');
+const { ExecutionIdentity } = require('../../core/ExecutionIdentity');
 const { Workflow } = require('./Workflow');
 const { ExecutionGraph } = require('./ExecutionGraph');
-const { RunNotFoundError, RunCancelledError } = require('../../errors');
-const { ToolPolicyError } = require('../../errors');
-const { defaultRunLock } = require('../RunLock');
+const { RunNotFoundError, RunCancelledError } = require('../../core/errors');
+const { ToolPolicyError } = require('../../core/errors');
+const { defaultRunLock } = require('../../core/RunLock');
 
 class WorkflowPauseSignal extends Error {
   constructor(reason, payload = {}) {

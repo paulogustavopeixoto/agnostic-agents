@@ -1,5 +1,5 @@
 const { randomUUID } = require('crypto');
-const { ToolPolicyError } = require('../errors');
+const { ToolPolicyError } = require('./errors');
 
 /** Conservative upper-bound reservations. Unknown/failed work is never automatically refunded. */
 class RunBudget {

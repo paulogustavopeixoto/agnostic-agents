@@ -1,6 +1,6 @@
 // src/tools/adapters/ApiLoader.js
 const { ApiTool } = require('./ApiTool');
-const { invokeWithDeadline } = require('../runtime/InvocationControl');
+const { invokeWithDeadline } = require('../core/InvocationControl');
 
 function normalizeType(type) {
   const valid = ['string', 'number', 'integer', 'boolean', 'object', 'array'];

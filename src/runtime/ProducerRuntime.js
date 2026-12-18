@@ -1,9 +1,9 @@
 const { randomUUID } = require('crypto');
-const { Run } = require('./Run');
-const { InMemoryRunStore } = require('./stores/InMemoryRunStore');
+const { Run } = require('../core/Run');
+const { InMemoryRunStore } = require('../core/stores/InMemoryRunStore');
 const Ajv = require('ajv');
-const { SchemaSafety } = require('./SchemaSafety');
-const { invokeWithDeadline, iterateWithControl } = require('./InvocationControl');
+const { SchemaSafety } = require('../core/SchemaSafety');
+const { invokeWithDeadline, iterateWithControl } = require('../core/InvocationControl');
 
 function cloneJson(value, depth = 0) {
   if (depth > 32) throw new TypeError('Structured content exceeds maximum depth.');

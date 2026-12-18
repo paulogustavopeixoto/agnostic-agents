@@ -1,5 +1,5 @@
-const { ToolValidator } = require('../utils/ToolValidator');
-const { ToolExecutionError } = require('../errors');
+const { ToolValidator } = require('../core/tools/ToolValidator');
+const { ToolExecutionError } = require('../core/errors');
 
 class MissingInfoResolver {
   constructor({ memory = null, rag = null, askUser = null, tools = [] } = {}) {

@@ -2,10 +2,10 @@ const { EventEmitter } = require('events');
 const { randomUUID } = require('crypto');
 const { InMemoryLayerStore } = require('./memory/InMemoryLayerStore');
 const { BaseLayerStore } = require('./memory/BaseLayerStore');
-const { MemoryProvenanceLedger } = require('../runtime/MemoryProvenanceLedger');
-const { MemoryRetentionPolicy } = require('../runtime/MemoryRetentionPolicy');
-const { MemoryAccessController } = require('../runtime/MemoryAccessController');
-const { MemoryConflictResolver } = require('../runtime/MemoryConflictResolver');
+const { MemoryProvenanceLedger } = require('../core/MemoryProvenanceLedger');
+const { MemoryRetentionPolicy } = require('../core/MemoryRetentionPolicy');
+const { MemoryAccessController } = require('../core/MemoryAccessController');
+const { MemoryConflictResolver } = require('../core/MemoryConflictResolver');
 const { normalizeEmbeddingBatch } = require('../llm/EmbeddingContract');
 
 class Memory extends EventEmitter {

@@ -1,4 +1,4 @@
-const { ToolPolicy } = require('./ToolPolicy');
+const { ToolPolicy } = require('../core/ToolPolicy');
 
 class PolicyPack {
   static get SCHEMA_VERSION() {

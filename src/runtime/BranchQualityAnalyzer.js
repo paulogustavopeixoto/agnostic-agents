@@ -1,7 +1,7 @@
-const { Run } = require('./Run');
-const { RunInspector } = require('./RunInspector');
+const { Run } = require('../core/Run');
+const { RunInspector } = require('../core/RunInspector');
 const { TraceDiffer } = require('./TraceDiffer');
-const { BaseRunStore } = require('./stores/BaseRunStore');
+const { BaseRunStore } = require('../core/stores/BaseRunStore');
 
 /**
  * Compares replay and branch outcomes so operators can identify which path

@@ -1,5 +1,5 @@
 const { BaseProvider } = require('./BaseProvider');
-const { AdapterCapabilityError, ToolPolicyError } = require('../errors');
+const { AdapterCapabilityError, ToolPolicyError } = require('../core/errors');
 
 const OPERATIONS = {
   generateText: 'generateText', generateToolResult: 'toolCalling',

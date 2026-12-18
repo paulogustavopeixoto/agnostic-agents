@@ -1,4 +1,4 @@
-const { Run } = require('./Run');
+const { Run } = require('../core/Run');
 const { StateBundle } = require('./StateBundle');
 
 class StateBundleSerializer {

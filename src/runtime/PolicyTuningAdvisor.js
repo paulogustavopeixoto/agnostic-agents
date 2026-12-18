@@ -1,4 +1,4 @@
-const { LearningLoop } = require('./LearningLoop');
+const { LearningLoop } = require('../core/LearningLoop');
 
 /**
  * Turns replay, eval, and learning-loop signals into operator-facing policy

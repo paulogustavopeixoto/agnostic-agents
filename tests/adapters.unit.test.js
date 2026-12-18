@@ -2,14 +2,14 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const { Tool } = require('../src/tools/adapters/Tool');
+const { Tool } = require('../src/core/tools/Tool');
 const { OpenAIAdapter } = require('../src/llm/openAi');
 const { GeminiAdapter } = require('../src/llm/gemini');
 const { AnthropicAdapter } = require('../src/llm/anthropic');
 const { HFAdapter } = require('../src/llm/huggingFace');
 const { DeepSeekAdapter } = require('../src/llm/deepSeek');
 const { RetryManager } = require('../src/utils/RetryManager');
-const { AdapterCapabilityError } = require('../src/errors');
+const { AdapterCapabilityError } = require('../src/core/errors');
 
 function disableRetries(adapter) {
   adapter.retryManager = new RetryManager({ retries: 0, baseDelay: 1, maxDelay: 1 });

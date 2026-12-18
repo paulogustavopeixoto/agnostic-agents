@@ -1,55 +1,48 @@
-# Dependency baseline (dependency-cruiser, src/, 2026-12-18, commit ebab2ea)
+# Dependency baseline AFTER phase 1 (dependency-cruiser, src/, 2026-12-18, branch restructure/phase-1-break-cycles)
+# Before phase 1 (commit ebab2ea) see git history of this file: 4 two-way folder pairs
+# (agent<->runtime, llm<->runtime, mcp<->tools, runtime<->utils).
 # Regenerate: npm run deps:report ; npm run deps:folders
 
-## File-level cycles (npm run deps:report)
+## File-level (npm run deps:report)
 
 ✔ no dependency violations found (277 modules, 641 dependencies cruised)
 
 
 ## Folder level (npm run deps:folders)
 Folder edges:
-  src/agent->src/errors
+  src/agent->src/core
   src/agent->src/llm
-  src/agent->src/runtime
   src/agent->src/utils
-  src/api->src/runtime
+  src/api->src/core
   src/api->src/tools
-  src/coordination->src/runtime
-  src/db->src/errors
-  src/db->src/runtime
+  src/coordination->src/core
+  src/db->src/core
+  src/llm->src/core
   src/llm->src/db
-  src/llm->src/errors
-  src/llm->src/runtime
   src/llm->src/utils
-  src/mcp->src/errors
-  src/mcp->src/runtime
-  src/mcp->src/tools
+  src/mcp->src/core
   src/mcp->src/utils
   src/planner->src/agent
-  src/rag->src/errors
+  src/rag->src/core
   src/rag->src/llm
   src/rag->src/utils
   src/runtime->src/agent
-  src/runtime->src/errors
+  src/runtime->src/core
   src/runtime->src/llm
-  src/runtime->src/tools
   src/runtime->src/utils
   src/tools->src/mcp
-  src/utils->src/errors
-  src/utils->src/runtime
+  src/utils->src/core
   src/workflow->src/agent
+  src/workflow->src/core
   src/workflow->src/mcp
   src/workflow->src/rag
-  src/workflow->src/tools
   src/workflow->src/utils
 
-Mutual (two-way) folder pairs: 4
-  src/agent <-> src/runtime
-  src/llm <-> src/runtime
-  src/mcp <-> src/tools
-  src/runtime <-> src/utils
+Mutual (two-way) folder pairs: 0
+
+Folder cycles (strongly connected groups): 0
 
 ## Counts
-src files: 270, src lines: 26085, runtime files: 191, runtime lines: 15239
+src files: 270, src lines: 26085, core files: 38, runtime files: 156
 root exports: 261
 tests: 529 passed, 14 skipped, 3 suites skipped (31 of 34 run)

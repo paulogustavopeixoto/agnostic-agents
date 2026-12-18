@@ -1,5 +1,5 @@
 const { IncidentDebugger } = require('./IncidentDebugger');
-const { BaseRunStore } = require('./stores/BaseRunStore');
+const { BaseRunStore } = require('../core/stores/BaseRunStore');
 
 /**
  * Builds structured operator recovery plans for distributed runs using the

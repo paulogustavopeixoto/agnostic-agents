@@ -1,5 +1,5 @@
 // src/tools/adapters/ApiTool.js
-const { Tool } = require('../tools/adapters/Tool');
+const { Tool } = require('../core/tools/Tool');
 const { BaseAppSpec } = require('../tools/adapters/BaseAppSpec');
 
 class ApiTool extends Tool {

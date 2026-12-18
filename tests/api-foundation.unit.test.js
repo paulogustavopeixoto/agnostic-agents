@@ -2,7 +2,7 @@ const axios = require('axios');
 const { Agent, Tool, ApiLoader, OpenAPILoader, InMemoryRunStore, ArtifactResolver,
   DelegationRuntime, Run, DelegationContract, ApprovalSigner } = require('..');
 const { ApiTool } = require('../src/api/ApiTool');
-const { ToolValidator } = require('../src/utils/ToolValidator');
+const { ToolValidator } = require('../src/core/tools/ToolValidator');
 
 afterEach(() => jest.restoreAllMocks());
 
