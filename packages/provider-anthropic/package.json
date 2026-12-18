@@ -1,6 +1,6 @@
 {
   "name": "@agnostic-agents/provider-anthropic",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0-alpha.1",
   "description": "Anthropic provider adapter.",
   "main": "index.js",
   "files": [
@@ -18,7 +18,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@agnostic-agents/core": "2.0.0-alpha.0",
+    "@agnostic-agents/core": "2.0.0-alpha.1",
     "@anthropic-ai/sdk": "^1.22.0"
   },
   "publishConfig": {

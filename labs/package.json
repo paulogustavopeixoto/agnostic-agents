@@ -1,6 +1,6 @@
 {
   "name": "@agnostic-agents/labs",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0-alpha.1",
   "description": "Experimental and rarely used modules (fleet, federation, proof, outcome, autonomy, certification kits, benchmarks). No stability guarantees between releases.",
   "main": "index.js",
   "files": [
@@ -18,9 +18,9 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@agnostic-agents/agent": "2.0.0-alpha.0",
-    "@agnostic-agents/core": "2.0.0-alpha.0",
-    "@agnostic-agents/governance": "2.0.0-alpha.0",
+    "@agnostic-agents/agent": "2.0.0-alpha.1",
+    "@agnostic-agents/core": "2.0.0-alpha.1",
+    "@agnostic-agents/governance": "2.0.0-alpha.1",
     "ajv": "^8.20.0"
   },
   "publishConfig": {

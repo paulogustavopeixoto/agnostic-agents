@@ -1,6 +1,6 @@
 {
   "name": "agnostic-agents",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0-alpha.1",
   "description": "Provider-agnostic Node.js agent runtime (meta package re-exporting all @agnostic-agents packages).",
   "main": "index.js",
   "types": "index.d.ts",
@@ -19,19 +19,19 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@agnostic-agents/agent": "2.0.0-alpha.0",
-    "@agnostic-agents/connectors": "2.0.0-alpha.0",
-    "@agnostic-agents/coordination": "2.0.0-alpha.0",
-    "@agnostic-agents/core": "2.0.0-alpha.0",
-    "@agnostic-agents/governance": "2.0.0-alpha.0",
-    "@agnostic-agents/labs": "2.0.0-alpha.0",
-    "@agnostic-agents/provider-anthropic": "2.0.0-alpha.0",
-    "@agnostic-agents/provider-gemini": "2.0.0-alpha.0",
-    "@agnostic-agents/provider-huggingface": "2.0.0-alpha.0",
-    "@agnostic-agents/provider-openai": "2.0.0-alpha.0",
-    "@agnostic-agents/provider-openai-compatible": "2.0.0-alpha.0",
-    "@agnostic-agents/retrieval": "2.0.0-alpha.0",
-    "@agnostic-agents/store-pinecone": "2.0.0-alpha.0"
+    "@agnostic-agents/agent": "2.0.0-alpha.1",
+    "@agnostic-agents/connectors": "2.0.0-alpha.1",
+    "@agnostic-agents/coordination": "2.0.0-alpha.1",
+    "@agnostic-agents/core": "2.0.0-alpha.1",
+    "@agnostic-agents/governance": "2.0.0-alpha.1",
+    "@agnostic-agents/labs": "2.0.0-alpha.1",
+    "@agnostic-agents/provider-anthropic": "2.0.0-alpha.1",
+    "@agnostic-agents/provider-gemini": "2.0.0-alpha.1",
+    "@agnostic-agents/provider-huggingface": "2.0.0-alpha.1",
+    "@agnostic-agents/provider-openai": "2.0.0-alpha.1",
+    "@agnostic-agents/provider-openai-compatible": "2.0.0-alpha.1",
+    "@agnostic-agents/retrieval": "2.0.0-alpha.1",
+    "@agnostic-agents/store-pinecone": "2.0.0-alpha.1"
   },
   "publishConfig": {
     "access": "public"
