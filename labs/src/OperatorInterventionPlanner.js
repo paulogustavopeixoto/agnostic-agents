@@ -1,5 +1,5 @@
 const { RunInspector } = require('@agnostic-agents/core');
-const { InterventionPolicyRegistry } = require('./InterventionPolicyRegistry');
+const { InterventionPolicyRegistry } = require('@agnostic-agents/governance');
 
 class OperatorInterventionPlanner {
   constructor({ interventionPolicies = null } = {}) {

@@ -23,6 +23,7 @@
     "@agnostic-agents/connectors": "2.0.0-alpha.0",
     "@agnostic-agents/coordination": "2.0.0-alpha.0",
     "@agnostic-agents/core": "2.0.0-alpha.0",
+    "@agnostic-agents/governance": "2.0.0-alpha.0",
     "@agnostic-agents/labs": "2.0.0-alpha.0",
     "@agnostic-agents/provider-anthropic": "2.0.0-alpha.0",
     "@agnostic-agents/provider-gemini": "2.0.0-alpha.0",

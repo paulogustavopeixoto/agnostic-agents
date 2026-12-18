@@ -1,6 +1,6 @@
 const { EvalHarness } = require('@agnostic-agents/core');
 const { AutonomyEnvelope } = require('./AutonomyEnvelope');
-const { ApprovalDecisionCache } = require('./ApprovalDecisionCache');
+const { ApprovalDecisionCache } = require('@agnostic-agents/governance');
 
 class AutonomyBenchmarkSuite {
   constructor({ evalHarness = null } = {}) {

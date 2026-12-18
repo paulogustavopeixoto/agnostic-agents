@@ -1,6 +1,6 @@
 const { TraceSerializer } = require('@agnostic-agents/core');
-const { PolicyPack } = require('./PolicyPack');
-const { PolicyEvaluationRecord } = require('./PolicyEvaluationRecord');
+const { PolicyPack } = require('@agnostic-agents/governance');
+const { PolicyEvaluationRecord } = require('@agnostic-agents/governance');
 const { EvalReportArtifact } = require('./EvalReportArtifact');
 const { ExtensionManifest } = require('./ExtensionManifest');
 const { StateBundleSerializer } = require('./StateBundleSerializer');

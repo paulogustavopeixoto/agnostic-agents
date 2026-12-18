@@ -21,6 +21,7 @@
   "dependencies": {
     "@agnostic-agents/agent": "2.0.0-alpha.0",
     "@agnostic-agents/core": "2.0.0-alpha.0",
+    "@agnostic-agents/governance": "2.0.0-alpha.0",
     "ajv": "^8.20.0"
   }
 }

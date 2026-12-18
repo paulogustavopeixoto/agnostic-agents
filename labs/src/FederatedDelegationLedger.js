@@ -1,4 +1,4 @@
-const { ApprovalDelegationContract } = require('./ApprovalDelegationContract');
+const { ApprovalDelegationContract } = require('@agnostic-agents/governance');
 
 class FederatedDelegationLedger {
   constructor({ records = [] } = {}) {
