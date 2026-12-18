@@ -1,8 +1,8 @@
 const { ExtensionHost } = require('@agnostic-agents/core');
 const { ExtensionManifest } = require('./ExtensionManifest');
 const { TraceSerializer } = require('@agnostic-agents/core');
-const { PolicyPack } = require('./PolicyPack');
-const { PolicyEvaluationRecord } = require('./PolicyEvaluationRecord');
+const { PolicyPack } = require('@agnostic-agents/governance');
+const { PolicyEvaluationRecord } = require('@agnostic-agents/governance');
 const { StateBundleSerializer } = require('./StateBundleSerializer');
 const { EvalReportArtifact } = require('./EvalReportArtifact');
 const { BaseRunStore } = require('@agnostic-agents/core');

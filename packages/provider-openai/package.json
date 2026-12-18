@@ -15,11 +15,11 @@
     "directory": "packages/provider-openai"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "dependencies": {
     "@agnostic-agents/core": "2.0.0-alpha.0",
-    "openai": "^6.0.0"
+    "openai": "^7.77.0"
   },
   "publishConfig": {
     "access": "public"

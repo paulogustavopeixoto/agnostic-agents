@@ -1,0 +1,27 @@
+'use strict';
+// Public entry point: merges the exports of every module in this package.
+module.exports = Object.assign(
+  {},
+  require('./src/ApprovalDecisionCache.js'),
+  require('./src/ApprovalDelegationContract.js'),
+  require('./src/ApprovalEscalationPolicySuite.js'),
+  require('./src/AuditStitcher.js'),
+  require('./src/CompensationPolicyPlanner.js'),
+  require('./src/CoordinationPolicyGate.js'),
+  require('./src/FileAuditSink.js'),
+  require('./src/GovernanceRecordLedger.js'),
+  require('./src/GovernanceTimeline.js'),
+  require('./src/InterventionPolicyRegistry.js'),
+  require('./src/PolicyAutonomyAttestation.js'),
+  require('./src/PolicyDecisionReport.js'),
+  require('./src/PolicyEvaluationRecord.js'),
+  require('./src/PolicyLifecycleManager.js'),
+  require('./src/PolicyPack.js'),
+  require('./src/PolicyScopeResolver.js'),
+  require('./src/PolicySimulator.js'),
+  require('./src/PolicyTuningAdvisor.js'),
+  require('./src/ProductionPolicyPack.js'),
+  require('./src/RecoveryPolicyGate.js'),
+  require('./src/WebhookEventSink.js'),
+  require('./src/WebhookGovernanceAdapter.js'),
+);

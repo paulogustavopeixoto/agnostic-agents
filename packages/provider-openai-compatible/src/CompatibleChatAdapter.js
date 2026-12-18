@@ -4,13 +4,23 @@ const { BoundedHttpClient } = require('@agnostic-agents/core');
 const { ToolExecutionError } = require('@agnostic-agents/core');
 
 class CompatibleChatAdapter extends BaseProvider {
-  constructor({ origin, apiKey, model, fetchImpl, timeoutMs, maxBytes } = {}) {
+  /**
+   * @param {object} options
+   * @param {string} options.origin  e.g. https://api.mistral.ai, or http://localhost:11434 for a local server
+   * @param {string} [options.apiKey]  optional: local servers (Ollama, vLLM, llama.cpp) usually need none;
+   *   when omitted no Authorization header is sent
+   * @param {string} options.model
+   * @param {boolean} [options.allowInsecureHttp]  must be true to use an http:// origin
+   */
+  constructor({ origin, apiKey, model, fetchImpl, timeoutMs, maxBytes, allowInsecureHttp } = {}) {
     super({ capabilities: { toolCalling: true } });
-    if (typeof apiKey !== 'string' || !apiKey.trim() || typeof model !== 'string' || !model.trim()) {
-      throw new TypeError('An API key and explicit model are required.');
+    const hasKey = apiKey !== undefined && apiKey !== null;
+    if ((hasKey && (typeof apiKey !== 'string' || !apiKey.trim())) || typeof model !== 'string' || !model.trim()) {
+      throw new TypeError('An explicit model is required, and apiKey must be a non-empty string when provided.');
     }
     this.model = model;
-    this.http = new BoundedHttpClient({ origin, headers: { Authorization: `Bearer ${apiKey}` }, fetchImpl, timeoutMs, maxBytes });
+    this.http = new BoundedHttpClient({ origin, headers: hasKey ? { Authorization: `Bearer ${apiKey}` } : {},
+      fetchImpl, timeoutMs, maxBytes, allowInsecureHttp });
   }
 
   async generateText(prompt, config = {}) {
@@ -72,10 +82,13 @@ class CompatibleChatAdapter extends BaseProvider {
   }
 }
 
+function requireKey(apiKey) {
+  if (typeof apiKey !== 'string' || !apiKey.trim()) throw new TypeError('An API key and explicit model are required.');
+}
 class MistralAdapter extends CompatibleChatAdapter {
-  constructor(apiKey, options = {}) { super({ ...options, apiKey, origin: 'https://api.mistral.ai' }); }
+  constructor(apiKey, options = {}) { requireKey(apiKey); super({ ...options, apiKey, origin: 'https://api.mistral.ai' }); }
 }
 class XAIAdapter extends CompatibleChatAdapter {
-  constructor(apiKey, options = {}) { super({ ...options, apiKey, origin: 'https://api.x.ai' }); }
+  constructor(apiKey, options = {}) { requireKey(apiKey); super({ ...options, apiKey, origin: 'https://api.x.ai' }); }
 }
 module.exports = { CompatibleChatAdapter, MistralAdapter, XAIAdapter };

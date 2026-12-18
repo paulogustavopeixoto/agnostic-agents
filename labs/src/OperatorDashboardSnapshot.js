@@ -1,5 +1,5 @@
 const { OperatorSummary } = require('./OperatorSummary');
-const { GovernanceTimeline } = require('./GovernanceTimeline');
+const { GovernanceTimeline } = require('@agnostic-agents/governance');
 
 class OperatorDashboardSnapshot {
   constructor({ summary = null, timeline = null } = {}) {

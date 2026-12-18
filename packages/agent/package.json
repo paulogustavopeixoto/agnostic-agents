@@ -15,7 +15,7 @@
     "directory": "packages/agent"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "dependencies": {
     "@agnostic-agents/connectors": "2.0.0-alpha.0",

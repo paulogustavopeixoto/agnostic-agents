@@ -1,5 +1,5 @@
 // src/llm/gemini.js
-const { GoogleGenerativeAI } = require('@google/generative-ai');
+const { GoogleGenAI } = require('@google/genai');
 const { BaseProvider } = require('@agnostic-agents/core');
 const { randomUUID } = require('crypto');
 const { geminiMessages, completionState } = require('@agnostic-agents/core');
@@ -18,40 +18,41 @@ class GeminiAdapter extends BaseProvider {
         videoGeneration: false,
       },
     });
-    this.genAI = new GoogleGenerativeAI(apiKey);
-    this.model = config.model || 'gemini-1.5-pro'; // Initialize model
+    this.apiKey = apiKey;
+    // attempts: 1 disables the SDK's implicit retries; retries are owned by RetryManager.
+    this.genAI = new GoogleGenAI({ apiKey, httpOptions: { retryOptions: { attempts: 1 } } });
+    this.model = config.model || 'gemini-2.5-pro';
     this.retryManager = config.retryManager || this.retryManager;
   }
 
   async generateText(messages, config = {}) {
     const modelName = config.model || this.model;
     const native = geminiMessages(messages);
-    const model = this.genAI.getGenerativeModel({ model: modelName, systemInstruction: native.systemInstruction });
     const maxTokens = config.maxTokens || 1024;
     const tools = config.tools?.map(t => ({
       functionDeclarations: [{
         name: t.name,
         description: t.description,
-        parameters: t.parameters,
+        parametersJsonSchema: t.parameters,
       }],
     })) || [];
 
     const formattedMessages = native.contents;
 
-    const response = await this.retryManager.execute(async () => {
-      const result = await model.generateContent({
-        contents: formattedMessages,
-        generationConfig: {
-          maxOutputTokens: maxTokens,
-          temperature: config.temperature ?? 0.7,
-        },
-        tools,
-      }, { signal: config.signal });
-      return result.response;
-    });
+    const response = await this.retryManager.execute(() => this.genAI.models.generateContent({
+      model: modelName,
+      contents: formattedMessages,
+      config: {
+        systemInstruction: native.systemInstruction,
+        maxOutputTokens: maxTokens,
+        temperature: config.temperature ?? 0.7,
+        ...(tools.length ? { tools } : {}),
+        abortSignal: config.signal,
+      },
+    }));
 
-    const message = response.text();
-    const toolCalls = (response.functionCalls?.() || []).map(fc => ({
+    const message = response.text ?? '';
+    const toolCalls = (response.functionCalls || []).map(fc => ({
       id: `call_${randomUUID()}`,
       name: fc.name,
       arguments: fc.args,
@@ -63,7 +64,6 @@ class GeminiAdapter extends BaseProvider {
   async generateToolResult(messages, toolCall, toolResult, config = {}) {
     const modelName = config.model || this.model;
     const native = geminiMessages(messages);
-    const model = this.genAI.getGenerativeModel({ model: modelName, systemInstruction: native.systemInstruction });
     const maxTokens = config.maxTokens || 1024;
 
     const formattedMessages = native.contents.concat({
@@ -72,11 +72,12 @@ class GeminiAdapter extends BaseProvider {
     });
 
     const response = await this.retryManager.execute(async () => {
-      const result = await model.generateContent({
+      const result = await this.genAI.models.generateContent({
+        model: modelName,
         contents: formattedMessages,
-        generationConfig: { maxOutputTokens: maxTokens },
-      }, { signal: config.signal });
-      return result.response.text();
+        config: { systemInstruction: native.systemInstruction, maxOutputTokens: maxTokens, abortSignal: config.signal },
+      });
+      return result.text ?? '';
     });
 
     return response;
@@ -84,7 +85,6 @@ class GeminiAdapter extends BaseProvider {
 
   async analyzeImage(imageData, config = {}) {
     const modelName = config.model || this.model;
-    const model = this.genAI.getGenerativeModel({ model: modelName });
     const maxTokens = config.maxTokens || 1024;
     const prompt = config.prompt || 'What’s in this image?';
 
@@ -98,23 +98,26 @@ class GeminiAdapter extends BaseProvider {
     }
 
     const response = await this.retryManager.execute(async () => {
-      const result = await model.generateContent([
-        { text: typeof prompt === 'string' ? prompt : prompt.user || 'What’s in this image?' },
-        { inlineData: typeof dataUrl === 'string' ? undefined : dataUrl, fileData: typeof dataUrl === 'string' ? { uri: dataUrl, mimeType: 'image/jpeg' } : undefined },
-      ], { signal: config.signal });
-      return result.response.text();
+      const result = await this.genAI.models.generateContent({
+        model: modelName,
+        contents: [{ role: 'user', parts: [
+          { text: typeof prompt === 'string' ? prompt : prompt.user || 'What’s in this image?' },
+          typeof dataUrl === 'string' ? { fileData: { fileUri: dataUrl, mimeType: 'image/jpeg' } } : { inlineData: dataUrl },
+        ] }],
+        config: { maxOutputTokens: maxTokens, abortSignal: config.signal },
+      });
+      return result.text ?? '';
     });
 
     return response;
   }
 
   async embedChunks(texts, config = {}) {
-    const modelName = config.model || 'text-embedding-004';
-    const embedModel = this.genAI.getGenerativeModel({ model: modelName });
+    const modelName = config.model || 'gemini-embedding-001';
 
     const response = await this.retryManager.execute(async () => {
-      const result = await embedModel.batchEmbedContents({ requests: texts.map(text => ({ content: { role: 'user', parts: [{ text }] } })) },
-        { signal: config.signal });
+      const result = await this.genAI.models.embedContent({ model: modelName, contents: texts,
+        config: { abortSignal: config.signal } });
       return result.embeddings.map(e => ({ embedding: e.values }));
     });
 
@@ -129,7 +132,6 @@ class GeminiAdapter extends BaseProvider {
    */
   async analyzeVideo(videoData, config = {}) {
     return await this.retryManager.execute(async () => {
-      const model = this.genAI.getGenerativeModel({ model: config.model || this.model });
       const promptObject = config.prompt || { user: 'Describe this video.' };
       const maxTokens = config.maxTokens || 1024;
       const supportedFormats = ['mp4', 'mov', 'mpeg', 'avi', 'webm'];
@@ -174,12 +176,13 @@ class GeminiAdapter extends BaseProvider {
       if (promptObject.context) promptParts.push(promptObject.context);
       promptParts.push(promptObject.user || 'Describe this video.');
 
-      const response = await model.generateContent([
-        ...promptParts.map(text => ({ text })),
-        videoContent,
-      ], { signal: config.signal });
+      const response = await this.genAI.models.generateContent({
+        model: config.model || this.model,
+        contents: [{ role: 'user', parts: [...promptParts.map(text => ({ text })), videoContent] }],
+        config: { maxOutputTokens: maxTokens, abortSignal: config.signal },
+      });
 
-      return response.response.candidates[0].content.parts[0].text || '';
+      return response.candidates?.[0]?.content?.parts?.[0]?.text || '';
     });
   }
 
@@ -227,7 +230,7 @@ class GeminiAdapter extends BaseProvider {
         throw new Error('No video URI returned');
       }
 
-      const response = await fetch(`${videoUri}&key=${this.genAI.apiKey}`);
+      const response = await fetch(`${videoUri}&key=${this.apiKey}`);
       if (!response.ok) {
         throw new Error(`Failed to fetch video: ${response.statusText}`);
       }

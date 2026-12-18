@@ -1,4 +1,4 @@
-const { GovernanceRecordLedger } = require('./GovernanceRecordLedger');
+const { GovernanceRecordLedger } = require('@agnostic-agents/governance');
 const { FederatedDelegationLedger } = require('./FederatedDelegationLedger');
 
 class FederatedAuditStitcher {

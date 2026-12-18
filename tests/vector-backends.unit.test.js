@@ -7,9 +7,9 @@ test('Pinecone adapter binds every operation to the SDK namespace, including del
     if (!records.has(ns)) records.set(ns, new Map());
     const data = records.get(ns);
     return {
-      upsert: async vectors => vectors.forEach(vector => data.set(vector.id, vector)),
+      upsert: async ({ records }) => records.forEach(vector => data.set(vector.id, vector)),
       query: async () => ({ matches: [...data.values()].map(vector => ({ id: vector.id, metadata: vector.metadata, score: 1 })) }),
-      deleteMany: async ids => ids.forEach(id => data.delete(id)), deleteAll: async () => data.clear(),
+      deleteMany: async ({ ids }) => ids.forEach(id => data.delete(id)), deleteAll: async () => data.clear(),
     };
   }) };
   const store = new PineconeVectorStore({ index });

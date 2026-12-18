@@ -7,7 +7,7 @@ class AnthropicAdapter extends BaseProvider {
   /**
    * @param {string} apiKey - Anthropic API key
    * @param {object} options
-   * @param {string} [options.model] - e.g., "claude-3-5-sonnet-20240620"
+   * @param {string} [options.model] - e.g., "claude-sonnet-5-5"
    * @param {number} [options.maxRetries=3] - Number of retries (passed to RetryManager)
    * @param {number} [options.timeout=600000] - Timeout in milliseconds (not used; handled by RetryManager)
    */
@@ -20,7 +20,7 @@ class AnthropicAdapter extends BaseProvider {
     });
     this.apiKey = apiKey;
     this.client = new Anthropic({ apiKey, maxRetries: 0 });
-    this.model = options.model || 'claude-3-5-sonnet-20240620';
+    this.model = options.model || 'claude-sonnet-5-5';
   }
 
   /**

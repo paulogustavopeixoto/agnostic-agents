@@ -1,7 +1,7 @@
 const Ajv = require('ajv');
 const { createPublicKey, verify } = require('crypto');
 const { SchemaSafety } = require('@agnostic-agents/core');
-const schema = require('../docs/readiness-evidence.schema.json');
+const schema = require('../docs/archive/readiness-evidence.schema.json');
 const validateSchema = new Ajv({ strict: true, allErrors: true }).compile(schema);
 const safety = new SchemaSafety({ maxNodes: 50000 });
 

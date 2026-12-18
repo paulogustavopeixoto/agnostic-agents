@@ -1,5 +1,5 @@
 const { AssuranceReport } = require('./AssuranceReport');
-const { GovernanceRecordLedger } = require('./GovernanceRecordLedger');
+const { GovernanceRecordLedger } = require('@agnostic-agents/governance');
 
 class ReleaseEvidenceBundle {
   static build({

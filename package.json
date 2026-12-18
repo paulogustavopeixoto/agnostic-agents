@@ -10,7 +10,7 @@
     "agnostic-agents"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
     "test:foundation": "npm run test:unit && npm run test:types && npm run example:scoped-multimodal",
@@ -109,7 +109,9 @@
     "example:local-rag": "node examples/localRagExample.js",
     "example:local-rag-tool": "node examples/localRagToolExample.js",
     "deps:report": "depcruise packages labs agnostic-agents --config .dependency-cruiser.js --output-type err",
-    "deps:folders": "node scripts/folderCycles.js"
+    "deps:folders": "node scripts/folderCycles.js",
+    "check:offline": "node scripts/checkOfflineInstall.js",
+    "check:versions": "node scripts/checkVersions.js"
   },
   "repository": {
     "type": "git",
@@ -126,11 +128,8 @@
     "dependency-cruiser": "^16.10.4",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
-    "fs": "^0.0.1-security",
     "jest": "^29.7.0",
-    "path": "^0.12.7",
     "playwright": "^1.58.2",
-    "readline": "^1.3.0",
     "typescript": "^7.0.2",
     "zod": "^4.6.6"
   }

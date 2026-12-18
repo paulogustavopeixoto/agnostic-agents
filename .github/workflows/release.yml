@@ -1,0 +1,49 @@
+name: Release
+
+# Publishes every workspace package when a version tag is pushed (e.g. v2.0.0 or v2.0.0-alpha.1).
+# Requires the NPM_TOKEN repository secret, added by the maintainer. Pre-release versions are
+# published under the `next` dist-tag so they never become `latest`.
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Tag matches package versions
+        run: node scripts/checkVersions.js "${GITHUB_REF_NAME}"
+
+      - name: Architecture, offline and type checks
+        run: |
+          npm run deps:report
+          npm run check:offline
+          npm run test:types
+
+      - name: Tests
+        run: npx jest --silent
+
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          case "${GITHUB_REF_NAME}" in
+            *-*) TAG=next ;;
+            *)   TAG=latest ;;
+          esac
+          npm publish --workspaces --access public --tag "$TAG"
