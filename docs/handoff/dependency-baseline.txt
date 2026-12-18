@@ -1,10 +1,10 @@
-# Dependency baseline AFTER phase 2 (dependency-cruiser, packages/ labs/ agnostic-agents/, 2026-12-18, branch restructure/phase-2-workspaces)
-# Earlier baselines: see git history of this file (phase 0: 4 two-way folder pairs; phase 1: 0).
+# Dependency baseline AFTER phase 4 (dependency-cruiser, 2026-12-18, branch restructure/phase-4-labs-docs)
+# Earlier baselines: see git history of this file.
 # Regenerate: npm run deps:report ; npm run deps:folders
 
-## Rule check (npm run deps:report, rules are errors)
+## Rule check (npm run deps:report)
 
-✔ no dependency violations found (290 modules, 796 dependencies cruised)
+✔ no dependency violations found (291 modules, 773 dependencies cruised)
 
 
 ## Package level (npm run deps:folders)
@@ -23,11 +23,13 @@ Package edges:
   agnostic-agents->packages/store-pinecone
   labs->packages/agent
   labs->packages/core
+  labs->packages/governance
   packages/agent->packages/connectors
   packages/agent->packages/core
   packages/agent->packages/retrieval
   packages/connectors->packages/core
   packages/coordination->packages/core
+  packages/governance->packages/core
   packages/provider-anthropic->packages/core
   packages/provider-gemini->packages/core
   packages/provider-huggingface->packages/core
@@ -45,14 +47,15 @@ packages/agent: 23 js files
 packages/connectors: 14 js files
 packages/coordination: 19 js files
 packages/core: 53 js files
+packages/governance: 23 js files
 packages/provider-anthropic: 2 js files
 packages/provider-gemini: 2 js files
 packages/provider-huggingface: 2 js files
 packages/provider-openai: 3 js files
-packages/provider-openai-compatible: 2 js files
+packages/provider-openai-compatible: 3 js files
 packages/retrieval: 10 js files
 packages/store-pinecone: 3 js files
-labs: 150 js files
+labs: 128 js files
 agnostic-agents: 1 js files
 root exports: 261
-tests: 529 passed, 14 skipped, 3 suites skipped (31 of 34 run)
+tests: 533 passed, 14 skipped
