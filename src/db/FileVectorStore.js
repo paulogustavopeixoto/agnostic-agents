@@ -2,10 +2,10 @@ const fs = require('fs/promises');
 const { constants } = require('fs');
 const path = require('path');
 const { LocalVectorStore } = require('./LocalVectorStore');
-const { FileRunLock } = require('../runtime/RunLock');
-const { SchemaSafety } = require('../runtime/SchemaSafety');
-const { writeJson } = require('../runtime/stores/PrivateJsonFile');
-const { ToolExecutionError } = require('../errors');
+const { FileRunLock } = require('../core/RunLock');
+const { SchemaSafety } = require('../core/SchemaSafety');
+const { writeJson } = require('../core/stores/PrivateJsonFile');
+const { ToolExecutionError } = require('../core/errors');
 const contract = require('./VectorContract');
 const MISSING = Symbol('missing snapshot');
 

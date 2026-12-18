@@ -1,6 +1,6 @@
-const { SchemaSafety } = require('../runtime/SchemaSafety');
-const { invokeWithDeadline } = require('../runtime/InvocationControl');
-const { ToolExecutionError } = require('../errors');
+const { SchemaSafety } = require('../core/SchemaSafety');
+const { invokeWithDeadline } = require('../core/InvocationControl');
+const { ToolExecutionError } = require('../core/errors');
 const safety = new SchemaSafety();
 
 function namespace(value = '') {

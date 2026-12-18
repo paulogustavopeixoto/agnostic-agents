@@ -1,4 +1,4 @@
-const { Tool } = require('../tools/adapters/Tool');
+const { Tool } = require('../core/tools/Tool');
 
 class ToolSchemaArtifact {
   static get FORMAT() {

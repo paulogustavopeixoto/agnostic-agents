@@ -1,5 +1,5 @@
 // src/tools/adapters/MCPTool.js
-const { Tool } = require('../tools/adapters/Tool');
+const { Tool } = require('../core/tools/Tool');
 const { MCPClient } = require('./MCPClient');
 
 class MCPTool extends Tool {

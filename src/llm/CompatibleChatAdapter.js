@@ -1,7 +1,7 @@
 const { randomUUID } = require('crypto');
 const { BaseProvider } = require('./BaseProvider');
 const { BoundedHttpClient } = require('../utils/BoundedHttpClient');
-const { ToolExecutionError } = require('../errors');
+const { ToolExecutionError } = require('../core/errors');
 
 class CompatibleChatAdapter extends BaseProvider {
   constructor({ origin, apiKey, model, fetchImpl, timeoutMs, maxBytes } = {}) {

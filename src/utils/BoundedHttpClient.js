@@ -1,6 +1,6 @@
-const { invokeWithDeadline } = require('../runtime/InvocationControl');
-const { SchemaSafety } = require('../runtime/SchemaSafety');
-const { ToolExecutionError } = require('../errors');
+const { invokeWithDeadline } = require('../core/InvocationControl');
+const { SchemaSafety } = require('../core/SchemaSafety');
+const { ToolExecutionError } = require('../core/errors');
 
 /** Fixed-origin transport. Does not follow service-supplied URLs or retry requests. */
 class BoundedHttpClient {

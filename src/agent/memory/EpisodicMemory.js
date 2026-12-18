@@ -1,7 +1,7 @@
 const { randomUUID } = require('crypto');
 const { ScopedLayerStore } = require('./ScopedLayerStore');
-const { SchemaSafety } = require('../../runtime/SchemaSafety');
-const { ToolPolicyError } = require('../../errors');
+const { SchemaSafety } = require('../../core/SchemaSafety');
+const { ToolPolicyError } = require('../../core/errors');
 
 class EpisodicMemory {
   constructor({ store, tenantId, authorize, maxEntries = 10000 } = {}) {

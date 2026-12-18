@@ -1,6 +1,6 @@
 const { BaseProvider } = require('../llm/BaseProvider');
-const { BaseRunStore } = require('./stores/BaseRunStore');
-const { BaseJobStore } = require('./stores/BaseJobStore');
+const { BaseRunStore } = require('../core/stores/BaseRunStore');
+const { BaseJobStore } = require('../core/stores/BaseJobStore');
 const { BaseLayerStore } = require('../agent/memory/BaseLayerStore');
 
 class CertificationKit {

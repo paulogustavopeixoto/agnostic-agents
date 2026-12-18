@@ -1,4 +1,4 @@
-const { RunInspector } = require('./RunInspector');
+const { RunInspector } = require('../core/RunInspector');
 const { InterventionPolicyRegistry } = require('./InterventionPolicyRegistry');
 
 class OperatorInterventionPlanner {

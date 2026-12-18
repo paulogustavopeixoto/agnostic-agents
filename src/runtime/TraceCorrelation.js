@@ -1,5 +1,5 @@
-const { Run } = require('./Run');
-const { DistributedRunEnvelope } = require('./DistributedRunEnvelope');
+const { Run } = require('../core/Run');
+const { DistributedRunEnvelope } = require('../core/DistributedRunEnvelope');
 
 class TraceCorrelation {
   static fromRun(run, metadata = {}) {

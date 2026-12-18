@@ -1,4 +1,4 @@
-const { EvalHarness } = require('./EvalHarness');
+const { EvalHarness } = require('../core/EvalHarness');
 const { PolicySimulator } = require('./PolicySimulator');
 const { CoordinationPolicyGate } = require('./CoordinationPolicyGate');
 

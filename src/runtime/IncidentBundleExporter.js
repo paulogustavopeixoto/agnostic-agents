@@ -1,4 +1,4 @@
-const { TraceSerializer } = require('./TraceSerializer');
+const { TraceSerializer } = require('../core/TraceSerializer');
 const { StateBundleSerializer } = require('./StateBundleSerializer');
 
 class IncidentBundleExporter {

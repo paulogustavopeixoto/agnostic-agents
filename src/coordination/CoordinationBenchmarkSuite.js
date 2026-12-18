@@ -1,4 +1,4 @@
-const { EvalHarness } = require('../runtime/EvalHarness');
+const { EvalHarness } = require('../core/EvalHarness');
 
 /**
  * Builds and optionally runs maintained coordination benchmark scenarios.

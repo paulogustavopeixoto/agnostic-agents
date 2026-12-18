@@ -1,6 +1,6 @@
-const { Run } = require('./Run');
-const { TraceSerializer } = require('./TraceSerializer');
-const { ToolPolicy } = require('./ToolPolicy');
+const { Run } = require('../core/Run');
+const { TraceSerializer } = require('../core/TraceSerializer');
+const { ToolPolicy } = require('../core/ToolPolicy');
 const { PolicyPack } = require('./PolicyPack');
 const { PolicyDecisionReport } = require('./PolicyDecisionReport');
 const { PolicyEvaluationRecord } = require('./PolicyEvaluationRecord');

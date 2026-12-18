@@ -3,7 +3,7 @@ const { PolicyScopeResolver } = require('./PolicyScopeResolver');
 const { PolicySimulator } = require('./PolicySimulator');
 const { PolicyEvaluationRecord } = require('./PolicyEvaluationRecord');
 const { PolicyDecisionReport } = require('./PolicyDecisionReport');
-const { ToolPolicy } = require('./ToolPolicy');
+const { ToolPolicy } = require('../core/ToolPolicy');
 
 class CoordinationPolicyGate {
   constructor({

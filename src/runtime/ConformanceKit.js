@@ -1,12 +1,12 @@
-const { ExtensionHost } = require('./ExtensionHost');
+const { ExtensionHost } = require('../core/ExtensionHost');
 const { ExtensionManifest } = require('./ExtensionManifest');
-const { TraceSerializer } = require('./TraceSerializer');
+const { TraceSerializer } = require('../core/TraceSerializer');
 const { PolicyPack } = require('./PolicyPack');
 const { PolicyEvaluationRecord } = require('./PolicyEvaluationRecord');
 const { StateBundleSerializer } = require('./StateBundleSerializer');
 const { EvalReportArtifact } = require('./EvalReportArtifact');
-const { BaseRunStore } = require('./stores/BaseRunStore');
-const { BaseJobStore } = require('./stores/BaseJobStore');
+const { BaseRunStore } = require('../core/stores/BaseRunStore');
+const { BaseJobStore } = require('../core/stores/BaseJobStore');
 const { BaseLayerStore } = require('../agent/memory/BaseLayerStore');
 
 class ConformanceKit {

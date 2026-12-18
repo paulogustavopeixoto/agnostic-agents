@@ -1,6 +1,6 @@
 // src/llm/BaseProvider.js
 const { RetryManager } = require('../utils/RetryManager');
-const { AdapterCapabilityError } = require('../errors');
+const { AdapterCapabilityError } = require('../core/errors');
 
 const METHOD_CAPABILITY_MAP = {
   generateToolResult: 'toolCalling',

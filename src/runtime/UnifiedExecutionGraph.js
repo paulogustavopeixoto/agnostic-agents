@@ -1,4 +1,4 @@
-const { EvidenceGraph } = require('./EvidenceGraph');
+const { EvidenceGraph } = require('../core/EvidenceGraph');
 
 class UnifiedExecutionGraph {
   constructor({ graph = null } = {}) {

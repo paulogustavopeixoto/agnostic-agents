@@ -1,6 +1,6 @@
 // src/utils/ToolValidator.js
 const Ajv = require('ajv');
-const { SchemaSafety } = require('../runtime/SchemaSafety');
+const { SchemaSafety } = require('../SchemaSafety');
 
 class ToolValidator {
   constructor({ schemaSafety = {} } = {}) {
