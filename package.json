@@ -1,6 +1,6 @@
 {
   "name": "agnostic-agents-workspace",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0-alpha.1",
   "private": true,
   "description": "Monorepo for the @agnostic-agents packages (see agnostic-agents/ for the meta package).",
   "main": "agnostic-agents/index.js",
@@ -111,7 +111,8 @@
     "deps:report": "depcruise packages labs agnostic-agents --config .dependency-cruiser.js --output-type err",
     "deps:folders": "node scripts/folderCycles.js",
     "check:offline": "node scripts/checkOfflineInstall.js",
-    "check:versions": "node scripts/checkVersions.js"
+    "check:versions": "node scripts/checkVersions.js",
+    "docs:packages": "node scripts/generatePackageDocs.js"
   },
   "repository": {
     "type": "git",

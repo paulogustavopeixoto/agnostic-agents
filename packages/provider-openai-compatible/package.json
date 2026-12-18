@@ -1,6 +1,6 @@
 {
   "name": "@agnostic-agents/provider-openai-compatible",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0-alpha.1",
   "description": "Chat adapter for any OpenAI-compatible /v1/chat/completions endpoint.",
   "main": "index.js",
   "files": [
@@ -18,7 +18,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@agnostic-agents/core": "2.0.0-alpha.0"
+    "@agnostic-agents/core": "2.0.0-alpha.1"
   },
   "publishConfig": {
     "access": "public"
