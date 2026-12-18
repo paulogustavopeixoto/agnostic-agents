@@ -279,7 +279,9 @@
     "example:gemini": "node examples/geminiExample.js",
     "example:local-tool": "node examples/localToolExample.js",
     "example:local-rag": "node examples/localRagExample.js",
-    "example:local-rag-tool": "node examples/localRagToolExample.js"
+    "example:local-rag-tool": "node examples/localRagToolExample.js",
+    "deps:report": "depcruise src --config .dependency-cruiser.js --output-type err",
+    "deps:folders": "node scripts/folderCycles.js"
   },
   "repository": {
     "type": "git",
@@ -292,6 +294,7 @@
   },
   "homepage": "https://github.com/paulogustavopeixoto/agnostic-agents#readme",
   "devDependencies": {
+    "dependency-cruiser": "^16.10.4",
     "jest": "^29.7.0",
     "playwright": "^1.58.2",
     "typescript": "^7.0.2"
