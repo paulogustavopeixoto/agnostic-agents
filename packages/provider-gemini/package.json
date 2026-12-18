@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@agnostic-agents/core": "2.0.0-alpha.0",
+    "@google/genai": "^3.11.1",
     "@google/generative-ai": "^0.21.0"
   },
   "publishConfig": {

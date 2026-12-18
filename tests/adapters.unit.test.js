@@ -218,22 +218,14 @@ describe('Adapter unit tests', () => {
   describe('GeminiAdapter', () => {
     test('generateText and generateToolResult normalize responses', async () => {
       const adapter = disableRetries(new GeminiAdapter('test-key'));
-      const model = {
-        generateContent: jest.fn()
-          .mockResolvedValueOnce({
-            response: {
-              text: () => 'hello from gemini',
-              functionCalls: () => [{ name: 'calculate', args: { expression: '1+1' } }],
-            },
-          })
-          .mockResolvedValueOnce({
-            response: { text: () => 'tool follow-up answer' },
-          }),
-      };
+      const generateContent = jest.fn()
+        .mockResolvedValueOnce({
+          text: 'hello from gemini',
+          functionCalls: [{ name: 'calculate', args: { expression: '1+1' } }],
+        })
+        .mockResolvedValueOnce({ text: 'tool follow-up answer' });
 
-      adapter.genAI = {
-        getGenerativeModel: jest.fn().mockReturnValue(model),
-      };
+      adapter.genAI = { models: { generateContent } };
 
       const result = await adapter.generateText([{ role: 'user', content: 'Hi' }]);
       expect(result).toEqual({
@@ -249,20 +241,10 @@ describe('Adapter unit tests', () => {
 
     test('analyzeImage, embedChunks, analyzeVideo, and generateVideo work with mocked SDKs', async () => {
       const adapter = disableRetries(new GeminiAdapter('test-key'));
-      const multimodalModel = {
-        generateContent: jest.fn()
-          .mockResolvedValueOnce({ response: { text: () => 'image answer' } })
-          .mockResolvedValueOnce({
-            response: {
-              candidates: [{ content: { parts: [{ text: 'video answer' }] } }],
-            },
-          }),
-      };
-      const embedModel = {
-        batchEmbedContents: jest.fn().mockResolvedValue({
-          embeddings: [{ values: [0.5, 0.2, 0.1] }],
-        }),
-      };
+      const generateContent = jest.fn()
+        .mockResolvedValueOnce({ text: 'image answer' })
+        .mockResolvedValueOnce({ candidates: [{ content: { parts: [{ text: 'video answer' }] } }] });
+      const embedContent = jest.fn().mockResolvedValue({ embeddings: [{ values: [0.5, 0.2, 0.1] }] });
 
       const fetchSpy = jest.spyOn(global, 'fetch').mockResolvedValue({
         ok: true,
@@ -270,12 +252,9 @@ describe('Adapter unit tests', () => {
       });
 
       adapter.genAI = {
-        apiKey: 'test-key',
-        getGenerativeModel: jest.fn()
-          .mockReturnValueOnce(multimodalModel)
-          .mockReturnValueOnce(embedModel)
-          .mockReturnValueOnce(multimodalModel),
         models: {
+          generateContent,
+          embedContent,
           generateVideos: jest.fn().mockResolvedValue({
             done: true,
             response: { generatedVideos: [{ video: { uri: 'https://example.com/video.mp4' } }] },

@@ -72,13 +72,13 @@ test('R05 governed calls disable adapter retry multiplication and propagate sign
 
 test('R06 Gemini uses installed SDK helper methods and provider-native system placement', async () => {
   const adapter = new GeminiAdapter('synthetic');
-  const generateContent = jest.fn(async () => ({ response: { text: () => 'ok', functionCalls: () => undefined } }));
-  adapter.genAI.getGenerativeModel = jest.fn(() => ({ generateContent }));
+  const generateContent = jest.fn(async () => ({ text: 'ok', functionCalls: undefined }));
+  adapter.genAI.models.generateContent = generateContent;
   const result = await adapter.generateText([{ role: 'system', content: 'policy' }, { role: 'user', content: 'hi' }]);
   expect(result.message).toBe('ok');
   expect(result.toolCalls).toEqual([]);
   expect(generateContent.mock.calls[0][0].contents.map(m => m.role)).toEqual(['user']);
-  expect(adapter.genAI.getGenerativeModel.mock.calls[0][0].systemInstruction).toBe('policy');
+  expect(generateContent.mock.calls[0][0].config.systemInstruction).toBe('policy');
 });
 
 test('R07 Anthropic translates system and legacy tool history with matching IDs', async () => {
@@ -247,9 +247,9 @@ test.each(['anthropic', 'gemini', 'deepseek'])('R08 %s preserves incomplete comp
     adapter.client.messages.create = jest.fn(async () => ({ content: [{ type: 'text', text: 'partial' }], stop_reason: 'max_tokens' }));
   } else if (name === 'gemini') {
     adapter = new GeminiAdapter('synthetic');
-    adapter.genAI.getGenerativeModel = () => ({ generateContent: async () => ({ response: {
-      text: () => 'partial', functionCalls: () => undefined, candidates: [{ finishReason: 'MAX_TOKENS' }],
-    } }) });
+    adapter.genAI.models.generateContent = async () => ({
+      text: 'partial', functionCalls: undefined, candidates: [{ finishReason: 'MAX_TOKENS' }],
+    });
   } else {
     const { DeepSeekAdapter } = require('@agnostic-agents/provider-openai');
     adapter = new DeepSeekAdapter('synthetic');
