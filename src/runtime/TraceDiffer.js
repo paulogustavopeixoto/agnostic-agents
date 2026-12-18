@@ -1,4 +1,4 @@
-const { Run } = require('./Run');
+const { Run } = require('../core/Run');
 
 /**
  * Lightweight structural diffing for run traces, branches, and replays.

@@ -1,5 +1,5 @@
 const { BaseLayerStore } = require('./BaseLayerStore');
-const { readJson, writeJson } = require('../../runtime/stores/PrivateJsonFile');
+const { readJson, writeJson } = require('../../core/stores/PrivateJsonFile');
 
 class FileLayerStore extends BaseLayerStore {
   constructor({ filePath } = {}) {

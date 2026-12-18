@@ -1,5 +1,5 @@
 const { StateBundle } = require('./StateBundle');
-const { RunInspector } = require('./RunInspector');
+const { RunInspector } = require('../core/RunInspector');
 const { StateIntegrityChecker } = require('./StateIntegrityChecker');
 
 class StateIncidentReconstructor {

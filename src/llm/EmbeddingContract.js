@@ -1,5 +1,5 @@
-const { ToolExecutionError } = require('../errors');
-const { SchemaSafety } = require('../runtime/SchemaSafety');
+const { ToolExecutionError } = require('../core/errors');
+const { SchemaSafety } = require('../core/SchemaSafety');
 const { vector } = require('../db/VectorContract');
 const safety = new SchemaSafety({ maxNodes: 1000000, maxBytes: 64 * 1024 * 1024 });
 

@@ -1,4 +1,4 @@
-const { ToolPolicyError, RunCancelledError } = require('../errors');
+const { ToolPolicyError, RunCancelledError } = require('./errors');
 
 async function invokeWithDeadline(invoke, { signal, timeoutMs = null } = {}) {
   if (timeoutMs !== null && (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2147483647)) {

@@ -1,6 +1,6 @@
-const { Run } = require('./Run');
-const { RunInspector } = require('./RunInspector');
-const { BaseRunStore } = require('./stores/BaseRunStore');
+const { Run } = require('../core/Run');
+const { RunInspector } = require('../core/RunInspector');
+const { BaseRunStore } = require('../core/stores/BaseRunStore');
 
 /**
  * Builds and renders run trees from a run store so operators can inspect

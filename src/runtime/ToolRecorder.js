@@ -1,4 +1,4 @@
-const { Tool } = require('../tools/adapters/Tool');
+const { Tool } = require('../core/tools/Tool');
 
 class ToolRecorder {
   constructor({ records = [] } = {}) {

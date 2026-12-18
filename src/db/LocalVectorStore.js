@@ -1,5 +1,5 @@
 // src/db/LocalVectorStore.js
-const { SchemaSafety } = require('../runtime/SchemaSafety');
+const { SchemaSafety } = require('../core/SchemaSafety');
 
 class LocalVectorStore {
     constructor() {

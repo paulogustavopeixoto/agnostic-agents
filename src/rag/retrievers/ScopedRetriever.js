@@ -1,5 +1,5 @@
 const { BaseRetriever } = require('./BaseRetriever');
-const { ToolPolicyError } = require('../../errors');
+const { ToolPolicyError } = require('../../core/errors');
 
 /** Bind scope from authenticated host context, never from model arguments. */
 class ScopedRetriever extends BaseRetriever {

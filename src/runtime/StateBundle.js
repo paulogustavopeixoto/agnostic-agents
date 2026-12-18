@@ -1,4 +1,4 @@
-const { Run } = require('./Run');
+const { Run } = require('../core/Run');
 
 class StateBundle {
   static get SCHEMA_VERSION() {

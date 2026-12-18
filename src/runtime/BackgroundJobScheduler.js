@@ -1,5 +1,5 @@
-const { InMemoryJobStore } = require('./stores/InMemoryJobStore');
-const { BaseJobStore } = require('./stores/BaseJobStore');
+const { InMemoryJobStore } = require('../core/stores/InMemoryJobStore');
+const { BaseJobStore } = require('../core/stores/BaseJobStore');
 
 class BackgroundJobScheduler {
   constructor({ store = new InMemoryJobStore(), handlers = {} } = {}) {

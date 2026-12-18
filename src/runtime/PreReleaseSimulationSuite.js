@@ -1,4 +1,4 @@
-const { EvalHarness } = require('./EvalHarness');
+const { EvalHarness } = require('../core/EvalHarness');
 const { RoutePolicySimulator } = require('./RoutePolicySimulator');
 const { MemoryGovernanceBenchmarkSuite } = require('./MemoryGovernanceBenchmarkSuite');
 const { AutonomyBenchmarkSuite } = require('./AutonomyBenchmarkSuite');

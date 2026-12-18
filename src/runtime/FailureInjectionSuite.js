@@ -1,4 +1,4 @@
-const { EvalHarness } = require('./EvalHarness');
+const { EvalHarness } = require('../core/EvalHarness');
 
 class FailureInjectionSuite {
   constructor({ evalHarness = null } = {}) {

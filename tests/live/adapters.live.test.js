@@ -1,7 +1,7 @@
 require('dotenv').config();
 
 const { Agent } = require('../../src/agent/Agent');
-const { Tool } = require('../../src/tools/adapters/Tool');
+const { Tool } = require('../../src/core/tools/Tool');
 const { OpenAIAdapter } = require('../../src/llm/openAi');
 const { GeminiAdapter } = require('../../src/llm/gemini');
 const { AnthropicAdapter } = require('../../src/llm/anthropic');

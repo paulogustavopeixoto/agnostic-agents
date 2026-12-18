@@ -1,6 +1,6 @@
 const { createHash } = require('crypto');
-const { invokeWithDeadline } = require('./InvocationControl');
-const { ToolExecutionError, RunCancelledError } = require('../errors');
+const { invokeWithDeadline } = require('../core/InvocationControl');
+const { ToolExecutionError, RunCancelledError } = require('../core/errors');
 
 class ArtifactReadError extends ToolExecutionError {
   constructor(message) { super(message); this.retryable = false; }

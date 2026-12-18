@@ -1,4 +1,4 @@
-const { Tool } = require('../tools/adapters/Tool');
+const { Tool } = require('../core/tools/Tool');
 
 class ToolMockBuilder {
   static build({ toolName, records = [], description = 'Mock tool built from recorded interactions.', fallback = null } = {}) {

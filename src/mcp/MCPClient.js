@@ -1,8 +1,8 @@
 const WebSocket = require('ws');
-const { Tool } = require('../tools/adapters/Tool');
+const { Tool } = require('../core/tools/Tool');
 const { RetryManager } = require('../utils/RetryManager');
-const { invokeWithDeadline } = require('../runtime/InvocationControl');
-const { ToolExecutionError } = require('../errors');
+const { invokeWithDeadline } = require('../core/InvocationControl');
+const { ToolExecutionError } = require('../core/errors');
 
 class MCPClient {
   constructor({ endpoint, apiKey = null, extraHeaders = {}, retryManager = new RetryManager({ retries: 3 }),

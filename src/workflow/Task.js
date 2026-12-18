@@ -2,7 +2,7 @@
 const { Agent } = require("../agent/Agent");
 const { RAG } = require("../rag/RAG");
 const { RetryManager } = require('../utils/RetryManager');
-const { Tool } = require('../tools/adapters/Tool');
+const { Tool } = require('../core/tools/Tool');
 const { MCPTool } = require('../mcp/MCPTool');
 
 let hasWarnedTaskDeprecation = false;

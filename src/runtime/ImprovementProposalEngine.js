@@ -1,4 +1,4 @@
-const { LearningLoop } = require('./LearningLoop');
+const { LearningLoop } = require('../core/LearningLoop');
 const { LearnedAdaptationArtifact } = require('./LearnedAdaptationArtifact');
 
 class ImprovementProposalEngine {

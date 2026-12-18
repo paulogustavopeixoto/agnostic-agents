@@ -1,7 +1,7 @@
-const { Run } = require('./Run');
+const { Run } = require('../core/Run');
 const { normalizeContent } = require('./ProducerRuntime');
-const { defaultRunLock } = require('./RunLock');
-const { invokeWithDeadline } = require('./InvocationControl');
+const { defaultRunLock } = require('../core/RunLock');
+const { invokeWithDeadline } = require('../core/InvocationControl');
 
 /** Remote jobs are started once; only polling is resumed after a restart. */
 class ProducerJobRunner {

@@ -1,4 +1,4 @@
-const { LearningLoop } = require('./LearningLoop');
+const { LearningLoop } = require('../core/LearningLoop');
 
 /**
  * Maintains lightweight provider outcome history and uses it to rank routing

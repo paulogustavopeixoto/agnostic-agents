@@ -1,4 +1,4 @@
-const { ToolPolicyError } = require('../errors');
+const { ToolPolicyError } = require('../core/errors');
 
 class ScopedVectorStore {
   constructor({ store, tenantId, authorize } = {}) {

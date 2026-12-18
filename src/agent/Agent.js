@@ -1,28 +1,28 @@
 const { RetryManager } = require('../utils/RetryManager');
-const { ContextWindow } = require('../runtime/ContextWindow');
+const { ContextWindow } = require('../core/ContextWindow');
 const Ajv = require('ajv');
 const { randomUUID } = require('crypto');
-const { defaultRunLock } = require('../runtime/RunLock');
-const { RunBudget } = require('../runtime/RunBudget');
-const { SchemaSafety } = require('../runtime/SchemaSafety');
-const { ToolValidator } = require('../utils/ToolValidator');
-const { invokeWithDeadline } = require('../runtime/InvocationControl');
+const { defaultRunLock } = require('../core/RunLock');
+const { RunBudget } = require('../core/RunBudget');
+const { SchemaSafety } = require('../core/SchemaSafety');
+const { ToolValidator } = require('../core/tools/ToolValidator');
+const { invokeWithDeadline } = require('../core/InvocationControl');
 const { repairJsonOutput } = require('../utils');
 const { MissingInfoResolver } = require('./MissingInfoResolver');
-const { Run } = require('../runtime/Run');
-const { EvidenceGraph } = require('../runtime/EvidenceGraph');
-const { ToolPolicy } = require('../runtime/ToolPolicy');
-const { ConfidencePolicy } = require('../runtime/ConfidencePolicy');
-const { AdaptiveRetryPolicy } = require('../runtime/AdaptiveRetryPolicy');
-const { EventBus } = require('../runtime/EventBus');
-const { ConsoleDebugSink } = require('../runtime/ConsoleDebugSink');
-const { RunInspector } = require('../runtime/RunInspector');
-const { ApprovalInbox } = require('../runtime/ApprovalInbox');
-const { GovernanceHooks } = require('../runtime/GovernanceHooks');
-const { ExtensionHost } = require('../runtime/ExtensionHost');
-const { DistributedRunEnvelope } = require('../runtime/DistributedRunEnvelope');
-const { ExecutionIdentity } = require('../runtime/ExecutionIdentity');
-const { BaseRunStore } = require('../runtime/stores/BaseRunStore');
+const { Run } = require('../core/Run');
+const { EvidenceGraph } = require('../core/EvidenceGraph');
+const { ToolPolicy } = require('../core/ToolPolicy');
+const { ConfidencePolicy } = require('../core/ConfidencePolicy');
+const { AdaptiveRetryPolicy } = require('../core/AdaptiveRetryPolicy');
+const { EventBus } = require('../core/EventBus');
+const { ConsoleDebugSink } = require('../core/ConsoleDebugSink');
+const { RunInspector } = require('../core/RunInspector');
+const { ApprovalInbox } = require('../core/ApprovalInbox');
+const { GovernanceHooks } = require('../core/GovernanceHooks');
+const { ExtensionHost } = require('../core/ExtensionHost');
+const { DistributedRunEnvelope } = require('../core/DistributedRunEnvelope');
+const { ExecutionIdentity } = require('../core/ExecutionIdentity');
+const { BaseRunStore } = require('../core/stores/BaseRunStore');
 const {
   AdapterCapabilityError,
   InvalidToolCallError,
@@ -32,7 +32,7 @@ const {
   RunNotFoundError,
   RunPausedError,
   RunCancelledError,
-} = require('../errors');
+} = require('../core/errors');
 
 class Agent {
   /**

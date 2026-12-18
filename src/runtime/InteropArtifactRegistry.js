@@ -1,4 +1,4 @@
-const { TraceSerializer } = require('./TraceSerializer');
+const { TraceSerializer } = require('../core/TraceSerializer');
 const { PolicyPack } = require('./PolicyPack');
 const { PolicyEvaluationRecord } = require('./PolicyEvaluationRecord');
 const { EvalReportArtifact } = require('./EvalReportArtifact');

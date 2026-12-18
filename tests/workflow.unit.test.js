@@ -4,7 +4,7 @@ const { ExecutionGraph } = require('../src/runtime/workflow/ExecutionGraph');
 const { DelegationContract } = require('../src/runtime/workflow/DelegationContract');
 const { AgentWorkflowStep } = require('../src/runtime/workflow/AgentWorkflowStep');
 const { WorkflowRunner } = require('../src/runtime/workflow/WorkflowRunner');
-const { InMemoryRunStore } = require('../src/runtime/stores/InMemoryRunStore');
+const { InMemoryRunStore } = require('../src/core/stores/InMemoryRunStore');
 
 describe('Workflow runtime', () => {
   test('runs workflow steps in dependency order and stores results on the run', async () => {
