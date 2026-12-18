@@ -1,5 +1,5 @@
 // src/llm/huggingFace.js
-const { HfInference } = require('@huggingface/inference');
+const { InferenceClient } = require('@huggingface/inference');
 const { BaseProvider } = require('@agnostic-agents/core');
 const { BoundedHttpClient } = require('@agnostic-agents/core');
 const { normalizeEmbeddingBatch } = require('@agnostic-agents/core');
@@ -27,7 +27,7 @@ class HFAdapter extends BaseProvider {
       },
     });
     this.apiKey = apiKey;
-    this.inference = new HfInference(apiKey, { retry_on_error: false });
+    this.inference = new InferenceClient(apiKey, { retry_on_error: false });
     this.textModel = options.textModel || "mistralai/Mixtral-8x7B-Instruct-v0.1";
     this.visionModel = options.visionModel || "Salesforce/blip-image-captioning-base";
     this.imageGenModel = options.imageGenModel || "black-forest-labs/Flux.1-dev";
