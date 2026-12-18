@@ -32,6 +32,9 @@ jobs:
       - name: Check architecture rules
         run: npm run deps:report
 
+      - name: Check offline install set has no cloud SDK
+        run: npm run check:offline
+
       - name: Run unit tests
         run: npm run test:unit
 

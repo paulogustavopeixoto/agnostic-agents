@@ -1,6 +1,6 @@
 const contract = require('@agnostic-agents/core');
 
-/** Bind one existing SDK v4 Index; provisioning remains host-owned. */
+/** Bind one existing SDK Index; provisioning remains host-owned. */
 class PineconeVectorStore {
   constructor({ index, timeoutMs = 30000 } = {}) {
     if (typeof index?.namespace !== 'function') throw new TypeError('A Pinecone Index is required.');
@@ -11,7 +11,7 @@ class PineconeVectorStore {
   async upsert({ vectors, namespace = '' }) {
     contract.records(vectors);
     const scoped = this.index.namespace(contract.namespace(namespace));
-    await contract.invoke(() => scoped.upsert(vectors), { timeoutMs: this.timeoutMs, write: true });
+    await contract.invoke(() => scoped.upsert({ records: vectors }), { timeoutMs: this.timeoutMs, write: true });
     return { insertedIds: vectors.map(record => record.id) };
   }
   async query({ vector, namespace = '', topK = 5, filter = {} }) {
@@ -26,7 +26,7 @@ class PineconeVectorStore {
   }
   async delete({ ids, namespace = '' }) {
     contract.ids(ids); const scoped = this.index.namespace(contract.namespace(namespace));
-    if (ids.length) await contract.invoke(() => scoped.deleteMany(ids), { timeoutMs: this.timeoutMs, write: true });
+    if (ids.length) await contract.invoke(() => scoped.deleteMany({ ids }), { timeoutMs: this.timeoutMs, write: true });
   }
   async deleteAll({ namespace = '' } = {}) {
     const scoped = this.index.namespace(contract.namespace(namespace));

@@ -18,7 +18,7 @@ class PineconeManager {
   async upsert({ indexName, vectors, namespace = "" }) {
     const index = this.client.Index(indexName).namespace(namespace);
     const insertedIds = vectors.map(v => v.id);
-    await index.upsert(vectors);
+    await index.upsert({ records: vectors });
     return { insertedIds };
   }
 
@@ -54,7 +54,7 @@ class PineconeManager {
    */
   async delete({ indexName, ids, namespace = "" }) {
     const index = this.client.Index(indexName);
-    await index.namespace(namespace).deleteMany(ids);
+    await index.namespace(namespace).deleteMany({ ids });
   }
 
   /**
