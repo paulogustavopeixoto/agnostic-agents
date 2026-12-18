@@ -1,13 +1,12 @@
 {
   "name": "@agnostic-agents/labs",
   "version": "2.0.0-alpha.0",
-  "description": "Experimental and rarely used runtime modules (not published).",
+  "description": "Experimental and rarely used modules (fleet, federation, proof, outcome, autonomy, certification kits, benchmarks). No stability guarantees between releases.",
   "main": "index.js",
   "files": [
     "index.js",
     "src"
   ],
-  "private": true,
   "license": "MIT",
   "author": "Paulo Assis Peixoto",
   "repository": {
@@ -23,5 +22,8 @@
     "@agnostic-agents/core": "2.0.0-alpha.0",
     "@agnostic-agents/governance": "2.0.0-alpha.0",
     "ajv": "^8.20.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

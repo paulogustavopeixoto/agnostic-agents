@@ -110,7 +110,8 @@
     "example:local-rag-tool": "node examples/localRagToolExample.js",
     "deps:report": "depcruise packages labs agnostic-agents --config .dependency-cruiser.js --output-type err",
     "deps:folders": "node scripts/folderCycles.js",
-    "check:offline": "node scripts/checkOfflineInstall.js"
+    "check:offline": "node scripts/checkOfflineInstall.js",
+    "check:versions": "node scripts/checkVersions.js"
   },
   "repository": {
     "type": "git",

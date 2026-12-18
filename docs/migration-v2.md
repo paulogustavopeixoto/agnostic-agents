@@ -36,5 +36,7 @@ for RAG); none of them pull in a cloud SDK.
 
 ## Status
 
-This is an alpha (`2.0.0-alpha.0`). The meta package depends on the private `labs` package, so
-it cannot be published until labs is published or split off; the scoped packages are independent.
+Alpha (`2.0.0-alpha.0`), published under the `next` npm dist-tag. All packages are versioned in
+lockstep. `@agnostic-agents/labs` is published too, marked experimental with no stability
+guarantees, so the meta package can keep re-exporting every 1.x name. If you want a lean install,
+depend on the scoped packages and skip `labs`.

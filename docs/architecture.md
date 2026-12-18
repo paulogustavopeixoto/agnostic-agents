@@ -21,7 +21,7 @@ npm workspaces monorepo. CommonJS, plain JavaScript with `index.d.ts` typings; n
 | `core` | nothing in this repo (npm: `ajv` only) |
 | `provider-*`, `store-pinecone`, `governance`, `coordination`, `retrieval`, `connectors` | `core` |
 | `agent` | `core`, `retrieval`, `connectors` |
-| `labs` (private) | anything below it |
+| `labs` (experimental, published) | anything below it |
 | `agnostic-agents` (meta) | all packages including `labs` |
 
 ## Rules (enforced by `npm run deps:report`, which runs in CI)
@@ -50,3 +50,14 @@ base and vector contracts, then `core`; `src/agent`, `planner`, `workflow`, `run
 then `agent`; `src/llm/<provider>` then `provider-*`; `src/rag`, `src/db` then `retrieval`
 (Pinecone then `store-pinecone`); `src/mcp`, `src/api`, `src/tools` then `connectors`; policy and
 approval suites from `src/runtime` then `governance`; the rest of `src/runtime` then `labs`.
+
+## Release
+
+Versions move in lockstep (`npm run check:versions`). Pushing a tag `vX.Y.Z` runs
+`.github/workflows/release.yml`: it re-runs the checks and tests, then
+`npm publish --workspaces --access public`. Tags containing `-` (pre-releases) are published
+under the `next` dist-tag, others under `latest`. The workflow uses the `NPM_TOKEN` repository
+secret, which the maintainer adds in GitHub settings. CI (`ci.yml`) runs on every pull request and
+on pushes to `main`: Node 20 and 22, architecture rules, offline-install check, version check,
+type check, tests, and `npm pack --dry-run` for every package. `live.yml` runs the live provider
+tests weekly or on demand and skips itself when no provider keys are configured.

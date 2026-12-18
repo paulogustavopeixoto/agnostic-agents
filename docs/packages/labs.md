@@ -2,12 +2,15 @@
 
 Experimental and rarely used runtime modules (not published).
 
-Not published. Experimental and rarely used modules (fleet, federation, proof, outcome, autonomy, certification kits, benchmark suites, enterprise models, learning and improvement loops). Still re-exported by the meta package for compatibility.
+Published as experimental: no stability guarantees between releases. Experimental and rarely used modules (fleet, federation, proof, outcome, autonomy, certification kits, benchmark suites, enterprise models, learning and improvement loops). Still re-exported by the meta package for compatibility.
 
 - Node: `>=20`
-- Private: not published to npm
 - Depends on: `@agnostic-agents/agent`, `@agnostic-agents/core`, `@agnostic-agents/governance`
 - External dependencies: `ajv`
+
+```bash
+npm install @agnostic-agents/labs
+```
 
 ## Exports (192)
 
