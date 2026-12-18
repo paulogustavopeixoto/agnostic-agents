@@ -7,7 +7,7 @@ const {
   FileRunStore,
   QueueEnvironmentAdapter,
   RunInspector,
-} = require('../index');
+} = require('agnostic-agents');
 
 function createAdapter(label) {
   return {

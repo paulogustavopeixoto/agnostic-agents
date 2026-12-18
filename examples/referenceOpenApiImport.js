@@ -2,7 +2,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const { OpenAPILoader } = require('../index');
+const { OpenAPILoader } = require('agnostic-agents');
 
 function buildSpec() {
   return {

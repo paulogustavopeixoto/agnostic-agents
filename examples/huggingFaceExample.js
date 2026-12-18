@@ -1,5 +1,5 @@
 // examples/huggingfaceexample.js
-const { Agent, Tool, HFAdapter, MCPTool } = require('../index');
+const { Agent, Tool, HFAdapter, MCPTool } = require('agnostic-agents');
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');

@@ -8,7 +8,7 @@ const {
   MemoryGovernanceBenchmarkSuite,
   MemoryGovernanceReviewWorkflow,
   StateBundle,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const memory = new Memory({

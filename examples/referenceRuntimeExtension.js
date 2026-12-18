@@ -3,7 +3,7 @@ const {
   EvalHarness,
   ExtensionHost,
   Tool,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const observedEvents = [];

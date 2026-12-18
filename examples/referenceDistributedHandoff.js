@@ -6,7 +6,7 @@ const {
   Agent,
   FileRunStore,
   RunInspector,
-} = require('../index');
+} = require('agnostic-agents');
 
 function createAdapter(label) {
   return {

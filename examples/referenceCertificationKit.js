@@ -2,7 +2,7 @@ const {
   CertificationKit,
   CompatibilitySummary,
   InMemoryJobStore,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const kit = new CertificationKit();

@@ -1,5 +1,5 @@
 const { RuntimeEventRedactor, WebhookEventSink, Run, FailureInjectionSuite,
-  ReleaseEvidenceBundle, ProofPromotionGate } = require('..');
+  ReleaseEvidenceBundle, ProofPromotionGate } = require('agnostic-agents');
 
 test('webhooks exclude prompts, retrieval, tool data, metadata, and unknown fields by default', async () => {
   const transport = jest.fn();

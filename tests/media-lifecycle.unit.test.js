@@ -1,4 +1,4 @@
-const { Agent, InMemoryRunStore, Memory, InMemoryLayerStore, EpisodicMemory } = require('..');
+const { Agent, InMemoryRunStore, Memory, InMemoryLayerStore, EpisodicMemory } = require('agnostic-agents');
 
 test.each(['analyzeImage', 'generateImage', 'transcribeAudio', 'generateAudio', 'analyzeVideo', 'generateVideo'])(
   '%s preserves results and writes metadata-only inspectable runs', async operation => {

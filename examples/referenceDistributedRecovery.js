@@ -8,7 +8,7 @@ const {
   DistributedRecoveryPlanner,
   DistributedRecoveryRunner,
   TraceCorrelation,
-} = require('../index');
+} = require('agnostic-agents');
 
 function createAdapter(label) {
   return {

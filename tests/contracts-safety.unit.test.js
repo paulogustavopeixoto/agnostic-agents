@@ -1,6 +1,6 @@
 const { SchemaSafety, Tool, Agent, RetryManager, MCPClient, ScopedRetriever,
-  LocalVectorStore, ScopedVectorStore, EpisodicMemory, InMemoryLayerStore, ProducerRuntime, FunctionProducer } = require('..');
-const { ToolValidator } = require('../src/core/tools/ToolValidator');
+  LocalVectorStore, ScopedVectorStore, EpisodicMemory, InMemoryLayerStore, ProducerRuntime, FunctionProducer } = require('agnostic-agents');
+const { ToolValidator } = require('@agnostic-agents/core');
 
 test('schema safety rejects complexity, cycles, unreviewed patterns and references', () => {
   const guard = new SchemaSafety();

@@ -6,7 +6,7 @@ const {
   ExtensionManifest,
   EvalReportArtifact,
   InteropContractValidator,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'agnostic-interop-flow-'));

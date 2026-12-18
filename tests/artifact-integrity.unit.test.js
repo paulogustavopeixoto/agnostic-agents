@@ -1,5 +1,5 @@
 const { createHash } = require('crypto');
-const { ArtifactResolver } = require('..');
+const { ArtifactResolver } = require('agnostic-agents');
 const digest = value => createHash('sha256').update(value).digest('hex');
 const metadata = () => ({ tenantId: 'tenant', sizeBytes: 4, mimeType: 'text/plain', version: 'v1', sha256: digest('safe') });
 const resolver = (store, options = {}) => new ArtifactResolver({ store, tenantId: 'tenant', authorize: async () => true, ...options });

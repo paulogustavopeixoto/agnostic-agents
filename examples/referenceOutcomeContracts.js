@@ -2,7 +2,7 @@ const {
   WorkflowOutcomeContract,
   OutcomeScorecard,
   GovernedOutcomeOptimizationLoop,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const contract = new WorkflowOutcomeContract({

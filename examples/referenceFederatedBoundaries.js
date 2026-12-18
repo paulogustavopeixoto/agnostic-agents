@@ -4,7 +4,7 @@ const {
   FleetRollbackAdvisor,
   FederatedPromotionBoundaryAdvisor,
   TrustCertificationExchange,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const certification = new DeploymentPatternCertificationKit({

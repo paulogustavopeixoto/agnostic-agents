@@ -3,7 +3,7 @@ const {
   AssuranceSuite,
   AssuranceGuardrail,
   AssuranceRecoveryPlanner,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const invariants = new InvariantRegistry({

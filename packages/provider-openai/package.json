@@ -1,0 +1,27 @@
+{
+  "name": "@agnostic-agents/provider-openai",
+  "version": "2.0.0-alpha.0",
+  "description": "OpenAI and DeepSeek provider adapters.",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "src"
+  ],
+  "license": "MIT",
+  "author": "Paulo Assis Peixoto",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paulogustavopeixoto/agnostic-agents.git",
+    "directory": "packages/provider-openai"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@agnostic-agents/core": "2.0.0-alpha.0",
+    "openai": "^6.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

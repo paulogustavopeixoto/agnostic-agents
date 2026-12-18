@@ -1,7 +1,7 @@
 // examples/geminiJsonExample.js
-const { Agent, Memory } = require('../index');
-const { GeminiAdapter } = require('../index');
-const { repairJsonOutput } = require('../src/utils/jsonRepair');
+const { Agent, Memory } = require('agnostic-agents');
+const { GeminiAdapter } = require('agnostic-agents');
+const { repairJsonOutput } = require('@agnostic-agents/core');
 
 (async () => {
   const geminiAdapter = new GeminiAdapter(process.env.GEMINI_API_KEY, {

@@ -7,7 +7,7 @@ const {
   AutonomyFleetSummary,
   ProgressiveAutonomyController,
   AutonomyRolloutGuard,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const envelope = new AutonomyEnvelope({

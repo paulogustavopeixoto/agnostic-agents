@@ -2,14 +2,14 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const { Tool } = require('../src/core/tools/Tool');
-const { OpenAIAdapter } = require('../src/llm/openAi');
-const { GeminiAdapter } = require('../src/llm/gemini');
-const { AnthropicAdapter } = require('../src/llm/anthropic');
-const { HFAdapter } = require('../src/llm/huggingFace');
-const { DeepSeekAdapter } = require('../src/llm/deepSeek');
-const { RetryManager } = require('../src/utils/RetryManager');
-const { AdapterCapabilityError } = require('../src/core/errors');
+const { Tool } = require('@agnostic-agents/core');
+const { OpenAIAdapter } = require('@agnostic-agents/provider-openai');
+const { GeminiAdapter } = require('@agnostic-agents/provider-gemini');
+const { AnthropicAdapter } = require('@agnostic-agents/provider-anthropic');
+const { HFAdapter } = require('@agnostic-agents/provider-huggingface');
+const { DeepSeekAdapter } = require('@agnostic-agents/provider-openai');
+const { RetryManager } = require('@agnostic-agents/core');
+const { AdapterCapabilityError } = require('@agnostic-agents/core');
 
 function disableRetries(adapter) {
   adapter.retryManager = new RetryManager({ retries: 0, baseDelay: 1, maxDelay: 1 });

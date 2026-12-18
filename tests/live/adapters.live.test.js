@@ -1,12 +1,12 @@
 require('dotenv').config();
 
-const { Agent } = require('../../src/agent/Agent');
-const { Tool } = require('../../src/core/tools/Tool');
-const { OpenAIAdapter } = require('../../src/llm/openAi');
-const { GeminiAdapter } = require('../../src/llm/gemini');
-const { AnthropicAdapter } = require('../../src/llm/anthropic');
-const { HFAdapter } = require('../../src/llm/huggingFace');
-const { DeepSeekAdapter } = require('../../src/llm/deepSeek');
+const { Agent } = require('@agnostic-agents/agent');
+const { Tool } = require('@agnostic-agents/core');
+const { OpenAIAdapter } = require('@agnostic-agents/provider-openai');
+const { GeminiAdapter } = require('@agnostic-agents/provider-gemini');
+const { AnthropicAdapter } = require('@agnostic-agents/provider-anthropic');
+const { HFAdapter } = require('@agnostic-agents/provider-huggingface');
+const { DeepSeekAdapter } = require('@agnostic-agents/provider-openai');
 const { verifyLiveCall: runProviderSmokeTest } = require('../../scripts/certifyProviders');
 
 const runLive = process.env.RUN_LIVE_API_TESTS === '1';

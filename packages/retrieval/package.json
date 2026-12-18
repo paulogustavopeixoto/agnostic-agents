@@ -1,0 +1,26 @@
+{
+  "name": "@agnostic-agents/retrieval",
+  "version": "2.0.0-alpha.0",
+  "description": "RAG, retrievers and local, file, pgvector and Qdrant vector stores.",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "src"
+  ],
+  "license": "MIT",
+  "author": "Paulo Assis Peixoto",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paulogustavopeixoto/agnostic-agents.git",
+    "directory": "packages/retrieval"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@agnostic-agents/core": "2.0.0-alpha.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

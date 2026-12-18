@@ -4,7 +4,7 @@ const {
   DelegationBudget,
   SharedContextScope,
   CoordinationSafetyGuard,
-} = require('../index');
+} = require('agnostic-agents');
 
 const trustRegistry = new TrustRegistry({
   records: [

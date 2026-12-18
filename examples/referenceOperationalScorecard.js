@@ -3,7 +3,7 @@ const {
   OperatorSummary,
   MemoryGovernanceDiagnostics,
   OperationalScorecard,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const completedRun = new Run({ id: 'run-1', input: 'healthy' });

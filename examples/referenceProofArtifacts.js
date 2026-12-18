@@ -5,7 +5,7 @@ const {
   PolicyAutonomyAttestation,
   ReleaseEvidenceBundle,
   RoutePromotionProof,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const assurance = new AssuranceReport({

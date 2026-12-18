@@ -2,7 +2,7 @@ const fs = require('fs/promises');
 const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
-const { FileRunStore, InMemoryRunStore, FileJobStore, FileLayerStore, InMemoryLayerStore, Memory, Run } = require('..');
+const { FileRunStore, InMemoryRunStore, FileJobStore, FileLayerStore, InMemoryLayerStore, Memory, Run } = require('agnostic-agents');
 
 let directory;
 beforeEach(async () => { directory = await fs.mkdtemp(path.join(os.tmpdir(), 'agent-durability-')); });

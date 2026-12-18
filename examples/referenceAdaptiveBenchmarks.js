@@ -6,7 +6,7 @@ const {
   AdaptiveDecisionLedger,
   AdaptiveGovernanceGate,
   ApprovalInbox,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const learningLoop = new LearningLoop();

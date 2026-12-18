@@ -1,15 +1,15 @@
-const { Agent } = require('../src/agent/Agent');
-const { Tool } = require('../src/core/tools/Tool');
-const { MCPTool } = require('../src/mcp/MCPTool');
-const { RetryManager } = require('../src/utils/RetryManager');
-const { LocalVectorStore } = require('../src/db/LocalVectorStore');
-const { RAG } = require('../src/rag/RAG');
-const { ToolPolicy } = require('../src/core/ToolPolicy');
-const { Run } = require('../src/core/Run');
-const { InMemoryRunStore } = require('../src/core/stores/InMemoryRunStore');
-const { EventBus } = require('../src/core/EventBus');
-const { ApprovalInbox } = require('../src/core/ApprovalInbox');
-const { RunInspector } = require('../src/core/RunInspector');
+const { Agent } = require('@agnostic-agents/agent');
+const { Tool } = require('@agnostic-agents/core');
+const { MCPTool } = require('@agnostic-agents/connectors');
+const { RetryManager } = require('@agnostic-agents/core');
+const { LocalVectorStore } = require('@agnostic-agents/retrieval');
+const { RAG } = require('@agnostic-agents/retrieval');
+const { ToolPolicy } = require('@agnostic-agents/core');
+const { Run } = require('@agnostic-agents/core');
+const { InMemoryRunStore } = require('@agnostic-agents/core');
+const { EventBus } = require('@agnostic-agents/core');
+const { ApprovalInbox } = require('@agnostic-agents/core');
+const { RunInspector } = require('@agnostic-agents/core');
 const {
   InvalidToolCallError,
   ToolExecutionError,
@@ -17,7 +17,7 @@ const {
   ToolPolicyError,
   RunPausedError,
   RunCancelledError,
-} = require('../src/core/errors');
+} = require('@agnostic-agents/core');
 
 class MockAdapter {
   async generateText(messages, { tools = [] } = {}) {
@@ -1213,7 +1213,7 @@ describe('Agent', () => {
   });
 
   test('supports composed verifier strategies before risky tool execution', async () => {
-    const { VerifierEnsemble } = require('../src/runtime/VerifierEnsemble');
+    const { VerifierEnsemble } = require('@agnostic-agents/labs');
     const tool = new Tool({
       name: 'send_email',
       parameters: {
@@ -1265,7 +1265,7 @@ describe('Agent', () => {
   });
 
   test('requires approval for low-confidence risky tool calls when confidence policy is enabled', async () => {
-    const { ConfidencePolicy } = require('../src/core/ConfidencePolicy');
+    const { ConfidencePolicy } = require('@agnostic-agents/core');
     const tool = new Tool({
       name: 'send_email',
       parameters: {
@@ -1309,7 +1309,7 @@ describe('Agent', () => {
   });
 
   test('pauses low-confidence final outputs when run confidence policy is enabled', async () => {
-    const { ConfidencePolicy } = require('../src/core/ConfidencePolicy');
+    const { ConfidencePolicy } = require('@agnostic-agents/core');
 
     mockAdapter.generateText = jest.fn().mockResolvedValue({
       message: 'Here is the answer.',
@@ -1337,8 +1337,8 @@ describe('Agent', () => {
   });
 
   test('pauses risky tool execution when adaptive retry policy escalates after a failure', async () => {
-    const { AdaptiveRetryPolicy } = require('../src/core/AdaptiveRetryPolicy');
-    const { LearningLoop } = require('../src/core/LearningLoop');
+    const { AdaptiveRetryPolicy } = require('@agnostic-agents/core');
+    const { LearningLoop } = require('@agnostic-agents/core');
     const tool = new Tool({
       name: 'send_email',
       parameters: {

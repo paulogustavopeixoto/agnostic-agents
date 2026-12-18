@@ -1,4 +1,4 @@
-const { Agent, Tool } = require('../index');
+const { Agent, Tool } = require('agnostic-agents');
 
 class DemoAdapter {
   async generateText(messages, { tools = [] } = {}) {

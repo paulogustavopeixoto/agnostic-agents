@@ -1,7 +1,7 @@
 const {
   CoordinationPolicyGate,
   PolicyPack,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const runtimePack = new PolicyPack({

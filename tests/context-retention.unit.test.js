@@ -1,4 +1,4 @@
-const { ContextWindow, EvalHarness } = require('..');
+const { ContextWindow, EvalHarness } = require('agnostic-agents');
 
 test('evaluation requires explicit positive evidence and awaits recorded results', async () => {
   const harness = new EvalHarness({ scenarios: [

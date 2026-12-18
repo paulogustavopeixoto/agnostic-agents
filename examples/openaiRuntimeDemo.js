@@ -11,7 +11,7 @@ const {
   Workflow,
   AgentWorkflowStep,
   WorkflowRunner,
-} = require('../index');
+} = require('agnostic-agents');
 
 function printSection(title) {
   console.log(`\n=== ${title} ===`);

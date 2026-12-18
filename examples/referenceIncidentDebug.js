@@ -7,7 +7,7 @@ const {
   FileRunStore,
   IncidentDebugger,
   TraceSerializer,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function seedRuns(store) {
   const root = new Run({ input: 'root incident' });

@@ -2,7 +2,7 @@ const fs = require('fs/promises');
 const path = require('path');
 const os = require('os');
 const { spawn } = require('child_process');
-const { Agent, Tool, FileRunStore, FileRunLock } = require('..');
+const { Agent, Tool, FileRunStore, FileRunLock } = require('agnostic-agents');
 
 test.each(['before', 'after'])('approval stays consumed across process death %s external dispatch', async phase => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'approval-crash-'));

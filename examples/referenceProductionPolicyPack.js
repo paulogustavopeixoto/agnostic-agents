@@ -2,7 +2,7 @@ const {
   ExtensionHost,
   ProductionPolicyPack,
   Tool,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const pack = new ProductionPolicyPack({

@@ -6,7 +6,7 @@ const {
   PreReleaseSimulationSuite,
   FailureInjectionSuite,
   ProofPromotionGate,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const router = new CapabilityRouter({

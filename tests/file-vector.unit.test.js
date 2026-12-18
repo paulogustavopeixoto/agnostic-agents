@@ -3,7 +3,7 @@ const os = require('os');
 const path = require('path');
 const { fork } = require('child_process');
 const { once } = require('events');
-const { FileVectorStore, ScopedVectorStore, LocalVectorStore } = require('..');
+const { FileVectorStore, ScopedVectorStore, LocalVectorStore } = require('agnostic-agents');
 let directory, filePath;
 beforeEach(async () => { directory = await fs.mkdtemp(path.join(os.tmpdir(), 'aa-file-vectors-')); filePath = path.join(directory, 'vectors.json'); });
 afterEach(async () => { jest.restoreAllMocks(); await fs.rm(directory, { recursive: true, force: true }); });

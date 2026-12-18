@@ -4,7 +4,7 @@ const {
   PolicyPack,
   PolicySimulator,
   ProductionPolicyPack,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const productionPack = new ProductionPolicyPack({

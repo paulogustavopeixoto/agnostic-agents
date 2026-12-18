@@ -1,5 +1,5 @@
 const { QdrantVectorStore, PgVectorStore, PineconeVectorStore, ScopedVectorStore,
-  VectorStoreRetriever } = require('..');
+  VectorStoreRetriever } = require('agnostic-agents');
 
 test('Pinecone adapter binds every operation to the SDK namespace, including deleteAll', async () => {
   const records = new Map();
@@ -108,7 +108,7 @@ test('vector deadlines and errors are non-retryable, sanitized, and conservative
 });
 
 test('legacy Pinecone manager deletion uses the bundled SDK namespace API without logging responses', async () => {
-  const { PineconeManager } = require('..');
+  const { PineconeManager } = require('agnostic-agents');
   const deletion = jest.fn(async () => {});
   const namespace = jest.fn(() => ({ deleteAll: deletion }));
   const manager = Object.create(PineconeManager.prototype);

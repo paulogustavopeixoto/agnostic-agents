@@ -7,7 +7,7 @@ const {
   DelegationRuntime,
   DelegationContract,
   InMemoryRunStore,
-} = require('../index');
+} = require('agnostic-agents');
 
 class WorkerEvalAdapter {
   constructor(label, { toolCalling = false } = {}) {

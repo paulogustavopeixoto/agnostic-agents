@@ -4,7 +4,7 @@ const {
   RetryManager,
   EvalHarness,
   InMemoryRunStore,
-} = require('../index');
+} = require('agnostic-agents');
 
 class ToolEvalAdapter {
   async generateText(messages, { tools = [] } = {}) {

@@ -1,6 +1,6 @@
 const { MistralAdapter, XAIAdapter, ElevenLabsProducer, FalJobBackend, HiggsfieldJobBackend,
-  ProviderCatalog, Agent, Tool, ProducerRuntime, ProducerJobRunner, InMemoryRunStore } = require('..');
-const { BoundedHttpClient } = require('../src/utils/BoundedHttpClient');
+  ProviderCatalog, Agent, Tool, ProducerRuntime, ProducerJobRunner, InMemoryRunStore } = require('agnostic-agents');
+const { BoundedHttpClient } = require('@agnostic-agents/core');
 
 const json = value => new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json' } });
 const completion = (message, finish_reason = 'stop') => json({ choices: [{ message, finish_reason }],

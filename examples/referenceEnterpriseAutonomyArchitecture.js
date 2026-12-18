@@ -3,7 +3,7 @@ const {
   EnterpriseOperatingModel,
   UnifiedExecutionGraph,
   Run,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const architecture = new EnterpriseAutonomyArchitecture({

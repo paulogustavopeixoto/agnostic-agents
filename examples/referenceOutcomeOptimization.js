@@ -3,7 +3,7 @@ const {
   TradeoffAnalyzer,
   OutcomeOptimizationExperiment,
   OutcomeReviewWorkflow,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const contract = new WorkflowOutcomeContract({

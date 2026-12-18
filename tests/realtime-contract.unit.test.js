@@ -1,4 +1,4 @@
-const { RealtimeSession, ContentEnvelope, GuardedProvider, TraceSerializer, Run, ProducerRuntime, FunctionProducer } = require('..');
+const { RealtimeSession, ContentEnvelope, GuardedProvider, TraceSerializer, Run, ProducerRuntime, FunctionProducer } = require('agnostic-agents');
 
 function transport(events) {
   return { connect: jest.fn(async () => {}), send: jest.fn(async () => {}), interrupt: jest.fn(async () => {}),

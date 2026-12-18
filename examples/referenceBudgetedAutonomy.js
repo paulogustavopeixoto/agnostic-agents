@@ -4,7 +4,7 @@ const {
   UncertaintySupervisionPolicy,
   ApprovalDelegationContract,
   AutonomyEnvelope,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const budget = new AutonomyBudget({

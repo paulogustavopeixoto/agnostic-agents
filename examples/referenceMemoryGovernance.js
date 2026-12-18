@@ -4,7 +4,7 @@ const {
   MemoryRetentionPolicy,
   MemoryAccessController,
   MemoryConflictResolver,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const ledger = new MemoryProvenanceLedger();

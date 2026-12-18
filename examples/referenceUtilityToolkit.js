@@ -10,7 +10,7 @@ const {
   IncidentBundleExporter,
   CapabilityRouter,
   RoutePolicySimulator,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const postmanCollection = {

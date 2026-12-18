@@ -9,7 +9,7 @@ const {
   StateConsistencyChecker,
   StateDiff,
   StateIntegrityChecker,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const run = new Run({

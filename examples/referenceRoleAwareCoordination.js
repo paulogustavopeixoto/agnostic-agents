@@ -3,7 +3,7 @@ const {
   RoleAwareCoordinationPlanner,
   CoordinationTrace,
   CapabilityRouter,
-} = require('../index');
+} = require('agnostic-agents');
 
 const trustRegistry = new TrustRegistry({
   records: [

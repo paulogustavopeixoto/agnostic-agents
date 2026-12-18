@@ -7,7 +7,7 @@ const {
   DecompositionAdvisor,
   CoordinationBenchmarkSuite,
   RoleAwareCoordinationPlanner,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const schemaRegistry = new CritiqueSchemaRegistry({

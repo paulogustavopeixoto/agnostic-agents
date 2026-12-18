@@ -1,5 +1,5 @@
 const { ContextWindow, Agent, InMemoryRunStore, RetryManager, Tool, ScopedRetriever,
-  ScopedLayerStore, ScopedRunStore, InMemoryLayerStore, RAG, Run, Memory } = require('..');
+  ScopedLayerStore, ScopedRunStore, InMemoryLayerStore, RAG, Run, Memory } = require('agnostic-agents');
 
 const countTokens = ({ messages }) => messages.reduce((sum, m) => sum + m.content.length, 0);
 const noRetry = new RetryManager({ retries: 0 });

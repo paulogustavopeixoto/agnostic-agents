@@ -16,7 +16,7 @@ const {
   IncidentBundleExporter,
   CapabilityRouter,
   RoutePolicySimulator,
-} = require('../index');
+} = require('agnostic-agents');
 
 function buildOpenApiSpec() {
   return {

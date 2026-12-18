@@ -1,4 +1,4 @@
-const { Agent, InMemoryRunStore, RetryManager, Tool, ProducerJobRunner, GuardedProvider } = require('..');
+const { Agent, InMemoryRunStore, RetryManager, Tool, ProducerJobRunner, GuardedProvider } = require('agnostic-agents');
 
 function agentWithPolicy(toolPolicy, extra = {}) {
   const implementation = jest.fn(async () => 'done');

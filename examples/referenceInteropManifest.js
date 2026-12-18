@@ -2,7 +2,7 @@ const {
   ConformanceKit,
   ExtensionManifest,
   InMemoryJobStore,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const extension = {

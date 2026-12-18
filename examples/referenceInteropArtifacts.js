@@ -8,7 +8,7 @@ const {
   StateBundle,
   ToolPolicy,
   TraceSerializer,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function main() {
   const run = new Run({

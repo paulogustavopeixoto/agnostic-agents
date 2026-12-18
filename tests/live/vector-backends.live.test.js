@@ -1,6 +1,6 @@
 require('dotenv').config();
 const { randomUUID } = require('crypto');
-const { PineconeVectorStore, QdrantVectorStore, PgVectorStore, ScopedVectorStore } = require('../..');
+const { PineconeVectorStore, QdrantVectorStore, PgVectorStore, ScopedVectorStore } = require('agnostic-agents');
 const { verifyLiveCall } = require('../../scripts/certifyProviders');
 const { targets } = require('../../scripts/certifyVectors');
 const live = process.env.RUN_LIVE_VECTOR_TESTS === '1';

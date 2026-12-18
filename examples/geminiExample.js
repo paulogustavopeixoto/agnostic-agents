@@ -1,4 +1,4 @@
-const { Agent, Tool, GeminiAdapter } = require('../index');
+const { Agent, Tool, GeminiAdapter } = require('agnostic-agents');
 require('dotenv').config();
 
 async function main() {

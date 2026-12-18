@@ -9,7 +9,7 @@ const {
   RunTreeInspector,
   TraceDiffer,
   TraceSerializer,
-} = require('../index');
+} = require('agnostic-agents');
 
 async function seedRuns(runStore) {
   const root = new Run({ input: 'root workflow run' });

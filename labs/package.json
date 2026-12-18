@@ -1,0 +1,26 @@
+{
+  "name": "@agnostic-agents/labs",
+  "version": "2.0.0-alpha.0",
+  "description": "Experimental and rarely used runtime modules (not published).",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "src"
+  ],
+  "private": true,
+  "license": "MIT",
+  "author": "Paulo Assis Peixoto",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paulogustavopeixoto/agnostic-agents.git",
+    "directory": "labs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@agnostic-agents/agent": "2.0.0-alpha.0",
+    "@agnostic-agents/core": "2.0.0-alpha.0",
+    "ajv": "^8.20.0"
+  }
+}

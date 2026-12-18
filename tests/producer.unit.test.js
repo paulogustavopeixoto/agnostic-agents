@@ -1,4 +1,4 @@
-const { FunctionProducer, ProducerRuntime, normalizeContent, TraceSerializer } = require('..');
+const { FunctionProducer, ProducerRuntime, normalizeContent, TraceSerializer } = require('agnostic-agents');
 
 describe('Producer runtime boundaries', () => {
   test.each(['image', 'audio', 'video', 'file'])('persists inspectable %s references', async type => {

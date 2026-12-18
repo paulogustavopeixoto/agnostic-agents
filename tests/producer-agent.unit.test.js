@@ -1,5 +1,5 @@
 const { Agent, ProducerTool, ProducerRuntime, FunctionProducer, InMemoryRunStore,
-  RetryManager, ToolSandboxRunner, Tool, normalizeContent } = require('..');
+  RetryManager, ToolSandboxRunner, Tool, normalizeContent } = require('agnostic-agents');
 
 function setup({ maxCallsPerRun = 1, handler, toolPolicy } = {}) {
   const store = new InMemoryRunStore();

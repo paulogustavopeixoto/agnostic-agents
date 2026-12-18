@@ -1,4 +1,4 @@
-const { FunctionProducer, ProducerRuntime, ArtifactResolver } = require('..');
+const { FunctionProducer, ProducerRuntime, ArtifactResolver } = require('agnostic-agents');
 
 test('producer streams apply pull backpressure and persist final content', async () => {
   let pulls = 0;

@@ -1,48 +1,58 @@
-# Dependency baseline AFTER phase 1 (dependency-cruiser, src/, 2026-12-18, branch restructure/phase-1-break-cycles)
-# Before phase 1 (commit ebab2ea) see git history of this file: 4 two-way folder pairs
-# (agent<->runtime, llm<->runtime, mcp<->tools, runtime<->utils).
+# Dependency baseline AFTER phase 2 (dependency-cruiser, packages/ labs/ agnostic-agents/, 2026-12-18, branch restructure/phase-2-workspaces)
+# Earlier baselines: see git history of this file (phase 0: 4 two-way folder pairs; phase 1: 0).
 # Regenerate: npm run deps:report ; npm run deps:folders
 
-## File-level (npm run deps:report)
+## Rule check (npm run deps:report, rules are errors)
 
-✔ no dependency violations found (277 modules, 641 dependencies cruised)
+✔ no dependency violations found (290 modules, 796 dependencies cruised)
 
 
-## Folder level (npm run deps:folders)
-Folder edges:
-  src/agent->src/core
-  src/agent->src/llm
-  src/agent->src/utils
-  src/api->src/core
-  src/api->src/tools
-  src/coordination->src/core
-  src/db->src/core
-  src/llm->src/core
-  src/llm->src/db
-  src/llm->src/utils
-  src/mcp->src/core
-  src/mcp->src/utils
-  src/planner->src/agent
-  src/rag->src/core
-  src/rag->src/llm
-  src/rag->src/utils
-  src/runtime->src/agent
-  src/runtime->src/core
-  src/runtime->src/llm
-  src/runtime->src/utils
-  src/tools->src/mcp
-  src/utils->src/core
-  src/workflow->src/agent
-  src/workflow->src/core
-  src/workflow->src/mcp
-  src/workflow->src/rag
-  src/workflow->src/utils
+## Package level (npm run deps:folders)
+Package edges:
+  agnostic-agents->labs
+  agnostic-agents->packages/agent
+  agnostic-agents->packages/connectors
+  agnostic-agents->packages/coordination
+  agnostic-agents->packages/core
+  agnostic-agents->packages/provider-anthropic
+  agnostic-agents->packages/provider-gemini
+  agnostic-agents->packages/provider-huggingface
+  agnostic-agents->packages/provider-openai
+  agnostic-agents->packages/provider-openai-compatible
+  agnostic-agents->packages/retrieval
+  agnostic-agents->packages/store-pinecone
+  labs->packages/agent
+  labs->packages/core
+  packages/agent->packages/connectors
+  packages/agent->packages/core
+  packages/agent->packages/retrieval
+  packages/connectors->packages/core
+  packages/coordination->packages/core
+  packages/provider-anthropic->packages/core
+  packages/provider-gemini->packages/core
+  packages/provider-huggingface->packages/core
+  packages/provider-openai->packages/core
+  packages/provider-openai-compatible->packages/core
+  packages/retrieval->packages/core
+  packages/store-pinecone->packages/core
 
-Mutual (two-way) folder pairs: 0
+Mutual (two-way) package pairs: 0
 
-Folder cycles (strongly connected groups): 0
+Package cycles (strongly connected groups): 0
 
 ## Counts
-src files: 270, src lines: 26085, core files: 38, runtime files: 156
+packages/agent: 23 js files
+packages/connectors: 14 js files
+packages/coordination: 19 js files
+packages/core: 53 js files
+packages/provider-anthropic: 2 js files
+packages/provider-gemini: 2 js files
+packages/provider-huggingface: 2 js files
+packages/provider-openai: 3 js files
+packages/provider-openai-compatible: 2 js files
+packages/retrieval: 10 js files
+packages/store-pinecone: 3 js files
+labs: 150 js files
+agnostic-agents: 1 js files
 root exports: 261
 tests: 529 passed, 14 skipped, 3 suites skipped (31 of 34 run)

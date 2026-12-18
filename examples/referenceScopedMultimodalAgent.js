@@ -4,7 +4,7 @@ const {
   Agent, FunctionProducer, ProducerRuntime, ProducerTool, GuardedProvider,
   ScopedRunStore, ScopedLayerStore, ScopedRetriever, InMemoryRunStore,
   InMemoryLayerStore, Memory, RAG, ArtifactResolver,
-} = require('..');
+} = require('agnostic-agents');
 
 async function main() {
   // In a service, bind this value from authenticated host context.

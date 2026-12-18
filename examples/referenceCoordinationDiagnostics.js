@@ -1,7 +1,7 @@
 const {
   CoordinationDiagnostics,
   CoordinationQualityTracker,
-} = require('../index');
+} = require('agnostic-agents');
 
 const diagnostics = new CoordinationDiagnostics();
 const qualityTracker = new CoordinationQualityTracker();
