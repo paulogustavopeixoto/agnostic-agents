@@ -9,3 +9,5 @@ coverage/
 .agnostic-agents/
 *.tgz
 private-agents/
+
+.DS_Store
